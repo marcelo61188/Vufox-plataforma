@@ -1,0 +1,165 @@
+
+/* Variables compartidas: paleta, textos y estados de foco. */
+    :root {
+      color-scheme: light;
+      --ink: #171719;
+      --muted: #696970;
+      --red: #c92332;
+      --red-dark: #a91927;
+      --paper: #fff;
+      --line: #e7e5e5;
+      --soft: #f7f5f4;
+      --focus: #f3a0a6;
+    }
+/* Base global y fondo decorativo de la página. */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(ellipse at 12% 24%, rgba(201,35,50,.075), transparent 28%),
+        radial-gradient(ellipse at 94% 70%, rgba(17,17,19,.045), transparent 26%),
+        repeating-linear-gradient(132deg, transparent 0 74px, rgba(201,35,50,.022) 75px 76px, transparent 77px 148px);
+      background-attachment: fixed;
+    }
+    button, input { font: inherit; }
+    .page { min-height: 100vh; display: flex; flex-direction: column; }
+/* Encabezado oscuro y navegación de marca. */
+    .topbar {
+      width: 100%;
+      margin: 0;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(24px, calc((100% - 1160px) / 2));
+      color: white;
+      background: #151516;
+      border-bottom: 3px solid var(--red);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
+    .brand-name { font-size: 22px; font-weight: 800; letter-spacing: -.8px; }
+    .top-slogan { color: rgba(255,255,255,.72); font-size: 13px; }
+/* Distribución principal en escritorio. */
+    main {
+      width: min(1160px, calc(100% - 48px));
+      margin: auto;
+      padding: 56px 0 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr);
+      align-items: center;
+      gap: clamp(42px, 8vw, 112px);
+    }
+/* Presentación, logotipo y texto introductorio. */
+    .intro {
+      max-width: 570px; padding: 16px 0;
+      display: grid; grid-template-columns: minmax(140px, .56fr) minmax(0, 1fr);
+      align-items: center; column-gap: clamp(16px, 2.5vw, 28px);
+    }
+    .logo-visual {
+      grid-column: 1; grid-row: 1 / span 5;
+      width: 100%; padding: 9px; border: 1px solid rgba(201,35,50,.13);
+      border-radius: 20px; background: rgba(255,255,255,.92);
+      box-shadow: 0 16px 38px rgba(64,20,25,.12);
+    }
+    .logo-visual img { display: block; width: 100%; height: auto; border-radius: 13px; }
+    .intro > :not(.logo-visual) { grid-column: 2; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 8px 12px; border: 1px solid rgba(201,35,50,.11); border-radius: 999px;
+      color: var(--red-dark); background: rgba(255,255,255,.78); font-size: 11px; font-weight: 750;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--red); }
+    h1 { margin: 16px 0 13px; font-size: clamp(34px, 4vw, 49px); line-height: 1.04; letter-spacing: -.055em; }
+    h1 span { color: var(--red); }
+    .slogan { margin: 0 0 20px; color: #37373c; font-size: clamp(18px, 2vw, 22px); font-weight: 650; letter-spacing: -.025em; }
+    .description { margin: 0; max-width: 500px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+    .learning-note {
+      display: flex; align-items: center; gap: 13px; margin-top: 34px;
+      color: #46464c; font-size: 13px; font-weight: 600;
+      width: fit-content; padding: 9px 15px 9px 9px;
+      border: 1px solid rgba(201,35,50,.1); border-radius: 14px;
+      background: rgba(255,255,255,.76);
+    }
+    .note-icon { width: 35px; height: 35px; display: grid; place-items: center; flex: 0 0 35px; color: var(--red); background: #fff0f1; border-radius: 11px; }
+/* Panel de acceso y controles de los formularios. */
+    .card {
+      position: relative; overflow: hidden;
+      width: 100%; max-width: 460px; justify-self: end; padding: clamp(25px, 4vw, 38px);
+      border: 1px solid rgba(201,35,50,.12); border-radius: 20px;
+      background: linear-gradient(145deg, #fff 65%, #fff8f8 100%);
+      box-shadow: 0 20px 60px rgba(58, 20, 25, .11);
+    }
+    .card::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: linear-gradient(90deg, var(--red), #ef777f 68%, #f3c2a4); }
+    .card h2 { margin: 0 0 7px; font-size: 25px; letter-spacing: -.04em; }
+    .card-subtitle { margin: 0 0 24px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 5px; margin-bottom: 25px; background: var(--soft); border-radius: 11px; }
+    .tab {
+      min-height: 43px; border: 0; border-radius: 8px; background: transparent;
+      color: #696970; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .tab[aria-selected="true"] { color: var(--ink); background: white; box-shadow: 0 1px 5px rgba(0,0,0,.09); }
+/* Campos, etiquetas y controles de contraseña. */
+    .field { margin-bottom: 17px; }
+    label { display: block; margin-bottom: 7px; color: #29292d; font-size: 13px; font-weight: 700; }
+    input {
+      width: 100%; height: 48px; padding: 0 13px; border: 1px solid #d9d7d7;
+      border-radius: 9px; outline: none; color: var(--ink); background: #fff;
+      font-size: 14px; transition: border-color .15s, box-shadow .15s;
+    }
+    input::placeholder { color: #a1a0a3; }
+    input:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(201,35,50,.12); }
+    input:invalid:not(:placeholder-shown) { border-color: #c94a53; }
+    .password-wrap { position: relative; }
+    .password-wrap input { padding-right: 72px; }
+    .toggle-password {
+      position: absolute; top: 0; right: 3px; height: 48px; padding: 0 10px;
+      border: 0; background: transparent; color: #5d5c62; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+/* Botones, avisos y ayudas del formulario. */
+    .submit {
+      width: 100%; min-height: 49px; margin-top: 5px; border: 0; border-radius: 9px;
+      color: white; background: var(--red); font-weight: 750; cursor: pointer;
+      transition: background .15s, transform .15s;
+    }
+    .submit:hover { background: var(--red-dark); }
+    .submit:active { transform: translateY(1px); }
+    .notice { margin: 16px 0 0; padding: 12px 13px; border: 1px solid #f0c4c8; border-radius: 9px; color: #7f1721; background: #fff5f5; font-size: 13px; line-height: 1.5; }
+    .notice[hidden] { display: none; }
+    .form-hint { margin: 14px 0 0; text-align: center; color: #89888d; font-size: 11px; line-height: 1.5; }
+/* Pie de página y accesibilidad del teclado. */
+    footer { width: min(1160px, calc(100% - 48px)); margin: 0 auto; padding: 20px 0 24px; border-top: 1px solid var(--line); color: #85848a; font-size: 12px; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* Ajustes para tabletas y teléfonos. */
+    @media (max-width: 800px) {
+  /* Distribución principal en escritorio. */
+    main { grid-template-columns: 1fr; gap: 35px; width: min(600px, calc(100% - 40px)); padding: 38px 0 44px; }
+  /* Presentación, logotipo y texto introductorio. */
+    .intro { max-width: none; padding: 0; grid-template-columns: minmax(96px, .42fr) minmax(0, 1fr); gap: 10px 16px; }
+      .logo-visual { grid-row: 1 / span 5; padding: 6px; border-radius: 15px; }
+      .logo-visual img { border-radius: 10px; }
+      h1 { margin: 12px 0 10px; font-size: clamp(30px, 6vw, 42px); }
+      .learning-note { margin-top: 22px; }
+  /* Panel de acceso y controles de los formularios. */
+    .card { max-width: none; justify-self: stretch; }
+  /* Pie de página y accesibilidad del teclado. */
+    footer { width: calc(100% - 40px); }
+    }
+    @media (max-width: 420px) {
+  /* Encabezado oscuro y navegación de marca. */
+    .topbar { height: 70px; }
+      .top-slogan { max-width: 125px; text-align: right; font-size: 11px; }
+  /* Distribución principal en escritorio. */
+    main { width: calc(100% - 32px); padding-top: 30px; }
+  /* Panel de acceso y controles de los formularios. */
+    .card { padding: 23px 19px; border-radius: 16px; }
+      .description { font-size: 15px; }
+  /* Pie de página y accesibilidad del teclado. */
+    footer { width: calc(100% - 32px); }
+    }
+  

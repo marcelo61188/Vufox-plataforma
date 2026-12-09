@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Vufox: más que aprender, entender. Aprende soporte técnico informático a tu ritmo.">
+  <link rel="icon" href="./assets/icons/favicon.ico" sizes="any">
+  <title>Vufox</title>
+  <!-- Hoja de estilos principal: colores, componentes y diseño adaptable. -->
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="page">
+    <!-- Encabezado y marca del sitio. -->
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Vufox, inicio">
+        <span class="brand-name">vufox</span>
+      </a>
+      <span class="top-slogan">Más que aprender, entender</span>
+    </header>
+
+    <!-- Contenido principal: presentación y acceso a la plataforma. -->
+    <main id="inicio">
+      <!-- Presentación de Vufox y su identidad visual. -->
+      <section class="intro" aria-labelledby="intro-title">
+        <div class="logo-visual"><img src="./assets/images/logo.jpg" alt="Logo de Vufox"></div>
+        <div class="eyebrow">Aprende soporte informatico. </div>
+        <h1 id="intro-title">Entiende la tecnología. <span>Diviertete.</span></h1>
+        <p class="slogan">Más que aprender, entender.</p>
+        <p class="description">Domina el mundo del soporte técnico con <strong>Vufox</strong>. Una plataforma web creada especialmente para estudiantes de soporte informático que buscan aprender, reforzar conceptos clave y prepararse para los retos reales del área.</p>
+        <div class="learning-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <span>Aprendizaje claro y práctico, pensado para ti.</span>
+        </div>
+      </section>
+
+      <!-- Formularios de acceso; todavía no conectados a autenticación. -->
+      <section class="card" aria-labelledby="form-title">
+        <h2 id="form-title">Tu próximo paso empieza aquí</h2>
+        <p class="card-subtitle">Accede a tu espacio de aprendizaje o crea una cuenta.</p>
+        <div class="tabs" role="tablist" aria-label="Opciones de acceso">
+          <button class="tab" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-panel">Iniciar sesión</button>
+          <button class="tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="register-panel" tabindex="-1">Crear cuenta</button>
+        </div>
+
+        <!-- Formulario de inicio de sesión. -->
+        <form id="login-panel" role="tabpanel" aria-labelledby="login-tab" novalidate>
+          <div class="field">
+            <label for="login-email">Correo electrónico</label>
+            <input id="login-email" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Contraseña</label>
+            <div class="password-wrap">
+              <input id="login-password" name="password" type="password" placeholder="Escribe tu contraseña" autocomplete="current-password" required>
+              <button class="toggle-password" type="button" aria-controls="login-password" aria-pressed="false">Mostrar</button>
+            </div>
+          </div>
+          <button class="submit" type="submit">Iniciar sesión</button>
+          <p class="notice" id="login-notice" role="status" aria-live="polite" hidden>El registro y el inicio de sesión todavía no están habilitados. Se conectarán cuando esté lista la base de datos.</p>
+          <p class="form-hint">Tus datos no se guardan ni se envían a ningún servicio.</p>
+        </form>
+
+        <!-- Formulario de creación de cuenta. -->
+        <form id="register-panel" role="tabpanel" aria-labelledby="register-tab" hidden novalidate>
+          <div class="field">
+            <label for="register-name">Nombre</label>
+            <input id="register-name" name="name" type="text" placeholder="Tu nombre" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="register-email">Correo electrónico</label>
+            <input id="register-email" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="register-password">Contraseña</label>
+            <div class="password-wrap">
+              <input id="register-password" name="password" type="password" placeholder="Crea una contraseña" autocomplete="new-password" required>
+              <button class="toggle-password" type="button" aria-controls="register-password" aria-pressed="false">Mostrar</button>
+            </div>
+          </div>
+          <button class="submit" type="submit">Crear cuenta</button>
+          <p class="notice" id="register-notice" role="status" aria-live="polite" hidden>El registro y el inicio de sesión todavía no están habilitados. Se conectarán cuando esté lista la base de datos.</p>
+          <p class="form-hint">Tus datos no se guardan ni se envían a ningún servicio.</p>
+        </form>
+      </section>
+    </main>
+
+    <!-- Pie de página con la marca y el eslogan. -->
+    <footer>Vufox · Más que aprender, entender</footer>
+  </div>
+  <!-- Lógica de interacción, cargada sin bloquear el HTML. -->
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

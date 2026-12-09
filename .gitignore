@@ -1,0 +1,17 @@
+# Archivos locales de Windows y macOS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Configuración personal del editor
+.vscode/
+
+# Dependencias y resultados generados si se incorporan más adelante
+node_modules/
+dist/
+build/
+
+# Variables y secretos locales
+.env
+.env.*
+!.env.example

@@ -27,6 +27,7 @@
     <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14 6a5 5 0 0 0-6 7l-5 5 3 3 6-6a5 5 0 0 0 7-6l-3 3-4-4z"/></symbol>
     <symbol id="i-network" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4m-7 4v-4h14v4"/></symbol>
     <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2m-16 0h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2zm16 0h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2zm0 6c0 2-3 3-7 3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11a8 8 0 0 1-8 8H8l-5 3v-6a8 8 0 1 1 18-5zM8 11h.01m4 0h.01m4 0h.01"/></symbol>
     <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c-5 0-8-3-8-8 0-4 3-7 6-10 0 4 2 5 3 6 2-2 3-5 3-8 3 4 5 8 5 12 0 5-4 8-9 8z"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
@@ -43,8 +44,8 @@
       <nav class="side-nav" aria-label="Secciones">
         <a class="nav-item active" href="./dashboard.html" aria-current="page"><svg class="icon"><use href="#i-home"/></svg>Inicio</a>
         <a class="nav-item" href="./pages/mis-logros.html" data-destination="achievements"><svg class="icon"><use href="#i-trophy"/></svg>Mis logros</a>
-        <a class="nav-item" href="./pages/chatbot.html" data-destination="chatbot"><svg class="icon"><use href="#i-headset"/></svg>Chatbot</a>
-        <a class="nav-item" href="./pages/notificaciones.html" data-destination="notifications"><svg class="icon"><use href="#i-bell"/></svg>Notificaciones</a>
+        <a class="nav-item" href="./pages/chatbot.html" data-destination="chatbot" data-panel="chatbot-panel" aria-haspopup="dialog" aria-controls="chatbot-panel"><svg class="icon"><use href="#i-chat"/></svg>Chatbot</a>
+        <a class="nav-item" href="./pages/notificaciones.html" data-destination="notifications" data-panel="notifications-panel" aria-haspopup="dialog" aria-controls="notifications-panel"><svg class="icon"><use href="#i-bell"/></svg>Notificaciones</a>
         <a class="nav-item" href="./pages/mi-perfil.html" data-destination="profile"><svg class="icon"><use href="#i-user"/></svg>Mi perfil</a>
         <a class="nav-item" href="./pages/ayuda.html" data-destination="help"><svg class="icon"><use href="#i-help"/></svg>Ayuda</a>
       </nav>
@@ -63,7 +64,7 @@
           <div class="breadcrumb"><span>Inicio</span><span aria-hidden="true">/</span><strong>Mi espacio de aprendizaje</strong></div>
         </div>
         <div class="header-actions">
-          <a class="icon-button notification-button" href="./pages/notificaciones.html" data-destination="notifications" aria-label="Notificaciones"><svg class="icon"><use href="#i-bell"/></svg></a>
+          <a class="icon-button notification-button" href="./pages/notificaciones.html" data-destination="notifications" data-panel="notifications-panel" aria-label="Notificaciones" aria-haspopup="dialog" aria-controls="notifications-panel"><svg class="icon"><use href="#i-bell"/></svg></a>
           <div class="account">
             <button class="account-toggle" type="button" aria-expanded="false" aria-controls="account-menu">
               <span class="avatar"><svg class="icon"><use href="#i-user"/></svg></span>
@@ -142,6 +143,33 @@
       </main>
     </div>
   </div>
+
+  <!-- Barras laterales para notificaciones y chatbot. -->
+  <dialog class="side-panel" id="notifications-panel" aria-labelledby="notifications-title">
+    <div class="panel-layout">
+      <header class="panel-header">
+        <h2 id="notifications-title"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Notificaciones</h2>
+        <button class="panel-close" type="button" data-close-panel aria-label="Cerrar notificaciones" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="panel-empty">
+        <span class="panel-empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span>
+        <p>Todavía no hay notificaciones.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="side-panel" id="chatbot-panel" aria-labelledby="chatbot-title">
+    <div class="panel-layout">
+      <header class="panel-header">
+        <h2 id="chatbot-title"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Chatbot</h2>
+        <button class="panel-close" type="button" data-close-panel aria-label="Cerrar chatbot" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="panel-empty">
+        <span class="panel-empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
+        <p>El chatbot aún no está disponible.</p>
+      </div>
+    </div>
+  </dialog>
 
   <!-- El catálogo y la navegación se cargan en este orden. -->
   <script src="./js/dashboard-data.js" defer></script>

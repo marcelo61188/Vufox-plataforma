@@ -379,6 +379,75 @@ button:focus-visible, a:focus-visible {
 .goal-progress { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 11px; white-space: nowrap; }
 .goal-progress .track span { background: var(--gold); }
 
+/* Barras laterales de notificaciones y chatbot. */
+.side-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(420px, 100%);
+  max-width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-height: 100%;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: -12px 0 36px rgba(32, 20, 24, .16);
+}
+.side-panel[open] { animation: panel-enter .2s ease-out; }
+.side-panel::backdrop { background: rgba(25, 20, 22, .45); }
+body.panel-open { overflow: hidden; }
+.panel-layout { min-height: 100%; display: flex; flex-direction: column; }
+.panel-header {
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.panel-header h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 21px; }
+.panel-header h2 .icon { color: var(--red-dark); }
+.panel-close {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--canvas);
+  color: var(--ink);
+}
+.panel-close:hover { background: #fcebed; color: var(--red-dark); }
+.panel-empty {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  background: repeating-linear-gradient(135deg, transparent 0 23px, rgba(169, 25, 39, .025) 24px 25px);
+}
+.panel-empty-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: #fcebed;
+  color: var(--red-dark);
+}
+.panel-empty-icon .icon { width: 30px; height: 30px; }
+.panel-empty p { margin: 0; color: var(--muted); line-height: 1.5; }
+@keyframes panel-enter {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
 /* Adaptación a pantallas pequeñas. */
 @media (max-width: 1180px) {
   :root { --sidebar-width: 205px; }
@@ -448,4 +517,5 @@ button:focus-visible, a:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; }
+  .side-panel[open] { animation: none; }
 }

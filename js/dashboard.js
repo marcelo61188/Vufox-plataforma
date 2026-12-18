@@ -8,6 +8,7 @@
   const mobileLayout = window.matchMedia('(max-width: 760px)');
   const svgNS = 'http://www.w3.org/2000/svg';
   let currentContext = {};
+  let panelTrigger = null;
 
   // Los iconos se reutilizan desde la biblioteca incluida en dashboard.html.
   function createIcon(name) {
@@ -180,6 +181,34 @@
     }
   });
 
+  // Los paneles usan diálogos nativos para mantener el foco dentro al abrirse.
+  document.querySelectorAll('.side-panel').forEach((panel) => {
+    panel.querySelector('[data-close-panel]').addEventListener('click', () => panel.close());
+    panel.addEventListener('click', (event) => {
+      if (event.target !== panel) return;
+      const bounds = panel.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) panel.close();
+    });
+    panel.addEventListener('close', () => {
+      document.body.classList.remove('panel-open');
+      if (panelTrigger) {
+        const focusTarget = mobileLayout.matches && panelTrigger.closest('.sidebar') ? menuToggle : panelTrigger;
+        focusTarget.focus();
+      }
+      panelTrigger = null;
+    });
+  });
+
+  function openSidePanel(trigger) {
+    const panel = document.getElementById(trigger.dataset.panel);
+    if (!panel || typeof panel.showModal !== 'function') return false;
+    panelTrigger = trigger;
+    panel.showModal();
+    document.body.classList.add('panel-open');
+    return true;
+  }
+
   // La navegación usa enlaces reales. Una integración futura puede cancelar
   // el evento para abrir el destino mediante su propio sistema de rutas.
   function navigate(trigger) {
@@ -202,7 +231,12 @@
     if (!trigger || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     closeAccount();
     setMobileMenu(false);
-    if (!navigate(trigger)) event.preventDefault();
+    if (!navigate(trigger)) {
+      event.preventDefault();
+      return;
+    }
+    // Si el navegador no admite diálogos, el enlace abre la página provisional.
+    if (trigger.dataset.panel && openSidePanel(trigger)) event.preventDefault();
   });
 
   window.VufoxDashboard = { render };

@@ -21,6 +21,10 @@ Para abrir el panel del estudiante, abre dashboard.html. El acceso desde el form
 - css/dashboard.css: diseño adaptable del panel.
 - js/dashboard-data.js: catálogo de módulos académicos.
 - js/dashboard.js: presentación de datos, menús y navegación del panel.
+- pages/: páginas provisionales de logros, chatbot, notificaciones, perfil, ayuda y acciones pendientes del panel.
+- pages/modulos/: una página provisional para cada uno de los siete módulos académicos.
+- css/pending.css: presentación adaptable de las páginas provisionales.
+- assets/icons/pending.svg: icono compartido de las páginas pendientes.
 - assets/images/mascota.webp: ilustración de la mascota.
 - assets/images/logo.jpg: logotipo de Vufox.
 - assets/icons/favicon.ico: icono de la pestaña del navegador.
@@ -50,4 +54,8 @@ Usa mensajes de commit en español o inglés, escritos como una acción y con un
 
 El panel muestra un guion cuando todavía no conoce el progreso. La integración futura puede llamar a VufoxDashboard.render(contexto) con studentName, moduleProgress, achievementCount, streakDays, nextAchievement y activities. Cada entrada de moduleProgress usa el identificador del catálogo y puede incluir lessonCount, completedCount y durationMinutes.
 
-Los botones emiten el evento vufox:navigate. Una futura integración puede atenderlo, cancelar el aviso temporal con preventDefault() y abrir el destino correspondiente. El evento incluye destination, moduleId y nextLesson cuando corresponda. Por ahora el panel muestra un aviso para las secciones pendientes.
+Los enlaces del panel abren páginas individuales. Cada página pendiente muestra su título, un aviso y un enlace para volver al panel. Puedes abrirlas directamente desde pages/ o desde el menú y las tarjetas de dashboard.html.
+
+Para diseñar una sección, edita su archivo HTML y conserva o reemplaza los estilos compartidos de css/pending.css según sea necesario. Las páginas de módulos están en pages/modulos/. El cierre de sesión y la continuación del aprendizaje siguen pendientes de integración.
+
+El panel emite el evento cancelable vufox:navigate al activar un enlace. Una futura integración puede llamar a preventDefault() para gestionar la navegación. El evento incluye destination, href, moduleId y nextLesson cuando corresponda. Sin una integración, el navegador abre el archivo HTML del enlace.

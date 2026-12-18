@@ -148,6 +148,7 @@ button:focus-visible, a:focus-visible {
   height: 42px;
   border: 0;
   border-radius: 50%;
+  text-decoration: none;
 }
 .notification-button { background: #fff1d4; color: #82530e; }
 .icon-button:hover { filter: brightness(.96); }
@@ -177,7 +178,8 @@ button:focus-visible, a:focus-visible {
   background: var(--surface);
   box-shadow: var(--shadow);
 }
-.account-menu button {
+.account-menu a {
+  display: block;
   width: 100%;
   padding: 10px;
   border: 0;
@@ -185,9 +187,10 @@ button:focus-visible, a:focus-visible {
   background: transparent;
   color: var(--ink);
   text-align: left;
+  text-decoration: none;
   font-size: 14px;
 }
-.account-menu button:hover { background: #fcebed; }
+.account-menu a:hover { background: #fcebed; }
 
 /* Distribución del contenido y saludo. */
 .dashboard-main { max-width: 1700px; margin: 0 auto; padding: 28px clamp(20px, 3vw, 44px) 48px; }
@@ -255,6 +258,7 @@ button:focus-visible, a:focus-visible {
   border-radius: 10px;
   background: var(--red);
   color: white;
+  text-decoration: none;
   font-size: 14px;
   font-weight: 700;
   transition: background .18s, transform .18s;
@@ -296,6 +300,7 @@ button:focus-visible, a:focus-visible {
   background: var(--surface);
   color: var(--ink);
   text-align: left;
+  text-decoration: none;
   box-shadow: var(--shadow);
   transition: transform .18s, border-color .18s;
 }
@@ -374,19 +379,7 @@ button:focus-visible, a:focus-visible {
 .goal-progress { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 11px; white-space: nowrap; }
 .goal-progress .track span { background: var(--gold); }
 
-/* Avisos temporales y adaptación a pantallas pequeñas. */
-.info-dialog {
-  width: min(420px, calc(100% - 32px));
-  padding: 25px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  color: var(--ink);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-.info-dialog::backdrop { background: rgba(25, 20, 22, .48); }
-.info-dialog h2 { margin: 0; font-size: 21px; }
-.info-dialog p { color: var(--muted); line-height: 1.6; }
+/* Adaptación a pantallas pequeñas. */
 @media (max-width: 1180px) {
   :root { --sidebar-width: 205px; }
   .dashboard-grid { grid-template-columns: minmax(0, 1fr) 245px; gap: 16px; }

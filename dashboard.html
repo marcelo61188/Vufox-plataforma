@@ -42,10 +42,11 @@
       <p class="nav-caption">Menú principal</p>
       <nav class="side-nav" aria-label="Secciones">
         <a class="nav-item active" href="./dashboard.html" aria-current="page"><svg class="icon"><use href="#i-home"/></svg>Inicio</a>
-        <button class="nav-item" type="button" data-destination="achievements"><svg class="icon"><use href="#i-trophy"/></svg>Mis logros</button>
-        <button class="nav-item" type="button" data-destination="notifications"><svg class="icon"><use href="#i-bell"/></svg>Notificaciones</button>
-        <button class="nav-item" type="button" data-destination="profile"><svg class="icon"><use href="#i-user"/></svg>Mi perfil</button>
-        <button class="nav-item" type="button" data-destination="help"><svg class="icon"><use href="#i-help"/></svg>Ayuda</button>
+        <a class="nav-item" href="./pages/mis-logros.html" data-destination="achievements"><svg class="icon"><use href="#i-trophy"/></svg>Mis logros</a>
+        <a class="nav-item" href="./pages/chatbot.html" data-destination="chatbot"><svg class="icon"><use href="#i-headset"/></svg>Chatbot</a>
+        <a class="nav-item" href="./pages/notificaciones.html" data-destination="notifications"><svg class="icon"><use href="#i-bell"/></svg>Notificaciones</a>
+        <a class="nav-item" href="./pages/mi-perfil.html" data-destination="profile"><svg class="icon"><use href="#i-user"/></svg>Mi perfil</a>
+        <a class="nav-item" href="./pages/ayuda.html" data-destination="help"><svg class="icon"><use href="#i-help"/></svg>Ayuda</a>
       </nav>
       <div class="motivation">
         <span class="motivation-icon"><svg class="icon"><use href="#i-spark"/></svg></span>
@@ -62,7 +63,7 @@
           <div class="breadcrumb"><span>Inicio</span><span aria-hidden="true">/</span><strong>Mi espacio de aprendizaje</strong></div>
         </div>
         <div class="header-actions">
-          <button class="icon-button notification-button" type="button" data-destination="notifications" aria-label="Notificaciones"><svg class="icon"><use href="#i-bell"/></svg></button>
+          <a class="icon-button notification-button" href="./pages/notificaciones.html" data-destination="notifications" aria-label="Notificaciones"><svg class="icon"><use href="#i-bell"/></svg></a>
           <div class="account">
             <button class="account-toggle" type="button" aria-expanded="false" aria-controls="account-menu">
               <span class="avatar"><svg class="icon"><use href="#i-user"/></svg></span>
@@ -70,8 +71,8 @@
               <svg class="icon chevron"><use href="#i-chevron"/></svg>
             </button>
             <div class="account-menu" id="account-menu" hidden>
-              <button type="button" data-destination="profile">Mi perfil</button>
-              <button type="button" data-destination="logout">Cerrar sesión</button>
+              <a href="./pages/mi-perfil.html" data-destination="profile">Mi perfil</a>
+              <a href="./pages/cerrar-sesion.html" data-destination="logout">Cerrar sesión</a>
             </div>
           </div>
         </div>
@@ -94,7 +95,7 @@
                 <h2 id="hero-title">Más que aprender,<br>¡es entender!</h2>
                 <p>Explora nuevos temas y avanza paso a paso.</p>
                 <div class="stars" aria-hidden="true">★ ★ ★ ★ ★</div>
-                <button class="primary-button" type="button" data-destination="continue">Seguir aprendiendo <svg class="icon"><use href="#i-arrow"/></svg></button>
+                <a class="primary-button" href="./pages/seguir-aprendiendo.html" data-destination="continue">Seguir aprendiendo <svg class="icon"><use href="#i-arrow"/></svg></a>
               </div>
               <div class="hero-art"><img src="./assets/images/mascota.webp" alt="Mascota de Vufox"></div>
             </section>
@@ -142,14 +143,7 @@
     </div>
   </div>
 
-  <!-- Aviso temporal para destinos que aún no están disponibles. -->
-  <dialog class="info-dialog" id="info-dialog" aria-labelledby="dialog-title">
-    <form method="dialog">
-      <h2 id="dialog-title"></h2>
-      <p id="dialog-message"></p>
-      <button class="primary-button" type="submit">Entendido</button>
-    </form>
-  </dialog>
+  <!-- El catálogo y la navegación se cargan en este orden. -->
   <script src="./js/dashboard-data.js" defer></script>
   <script src="./js/dashboard.js" defer></script>
 </body>

@@ -2,7 +2,6 @@
   // Referencias de la interfaz y datos disponibles para esta vista.
   const modules = window.VUFOX_MODULES;
   const grid = document.getElementById('module-grid');
-  const dialog = document.getElementById('info-dialog');
   const accountToggle = document.querySelector('.account-toggle');
   const accountMenu = document.getElementById('account-menu');
   const menuToggle = document.querySelector('.menu-toggle');
@@ -49,8 +48,8 @@
     grid.replaceChildren();
     modules.forEach((module) => {
       const progress = moduleProgress(module.id);
-      const card = element('button', 'module-card');
-      card.type = 'button';
+      const card = element('a', 'module-card');
+      card.href = './pages/modulos/' + module.id + '.html';
       card.dataset.destination = 'module';
       card.dataset.moduleId = module.id;
       const heading = element('span', 'module-heading');
@@ -181,37 +180,29 @@
     }
   });
 
-  // Una futura navegación puede atender este evento y cancelar el aviso temporal.
-  const notices = {
-    achievements: ['Mis logros', 'Aquí podrás consultar tus logros cuando esté disponible el sistema de logros.'],
-    notifications: ['Notificaciones', 'Aquí aparecerán las notificaciones de tu cuenta cuando estén disponibles.'],
-    profile: ['Mi perfil', 'La información de tu perfil estará disponible cuando se conecte la cuenta.'],
-    logout: ['Cerrar sesión', 'El cierre de sesión estará disponible cuando se conecte la autenticación.'],
-    help: ['Ayuda', 'Elige un módulo para explorar tu recorrido. Tu progreso y actividad aparecerán cuando se conecten las lecciones.'],
-    continue: ['Seguir aprendiendo', 'La siguiente lección estará disponible cuando se incorpore el sistema de lecciones.'],
-    module: ['Módulo', 'Las lecciones de este módulo todavía no están disponibles.']
-  };
-
-  function navigate(destination, moduleId) {
-    const selectedModule = modules.find((module) => module.id === moduleId);
+  // La navegación usa enlaces reales. Una integración futura puede cancelar
+  // el evento para abrir el destino mediante su propio sistema de rutas.
+  function navigate(trigger) {
+    const destination = trigger.dataset.destination;
+    const moduleId = trigger.dataset.moduleId;
     const request = new CustomEvent('vufox:navigate', {
       cancelable: true,
-      detail: { destination, moduleId, nextLesson: destination === 'continue' ? currentContext.nextLesson ?? null : null }
+      detail: {
+        destination,
+        moduleId,
+        href: trigger.href,
+        nextLesson: destination === 'continue' ? currentContext.nextLesson ?? null : null
+      }
     });
-    if (!document.dispatchEvent(request)) return;
-    const notice = notices[destination];
-    if (!notice) return;
-    document.getElementById('dialog-title').textContent = selectedModule?.title || notice[0];
-    document.getElementById('dialog-message').textContent = notice[1];
-    dialog.showModal();
+    return document.dispatchEvent(request);
   }
 
   document.addEventListener('click', (event) => {
     const trigger = event.target.closest('[data-destination]');
-    if (!trigger) return;
+    if (!trigger || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     closeAccount();
     setMobileMenu(false);
-    navigate(trigger.dataset.destination, trigger.dataset.moduleId);
+    if (!navigate(trigger)) event.preventDefault();
   });
 
   window.VufoxDashboard = { render };

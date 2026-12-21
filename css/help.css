@@ -1,0 +1,66 @@
+/* Presentación de Ayuda. */
+.help-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+  align-items: center;
+  gap: 24px;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid #f2d9d4;
+  border-radius: var(--radius);
+  background: linear-gradient(115deg, #fff1ef, #fce9df);
+  box-shadow: var(--shadow);
+}
+.help-intro h1 { margin-bottom: 14px; }
+.help-intro p { max-width: 62ch; margin: 0; line-height: 1.6; }
+.help-intro p + p { margin-top: 12px; }
+.help-slogan { color: var(--red-dark); }
+.help-mascot {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+/* Guía desplegable y espacio de soporte. */
+.help-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 18px;
+}
+.help-grid p { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.help-guide details { border-top: 1px solid var(--line); }
+.help-guide details:first-of-type { margin-top: 16px; }
+.help-guide summary {
+  padding: 13px 0;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.help-guide summary:hover, .help-guide details[open] summary { color: var(--red-dark); }
+.help-guide summary:focus-visible { outline: 3px solid #e66c77; outline-offset: 3px; }
+.help-guide details p { margin-top: 0; }
+.help-guide details a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--red-dark);
+  font-size: 14px;
+  font-weight: 650;
+}
+.help-support .help-contact {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--canvas);
+}
+
+/* En pantallas estrechas, el texto y las tarjetas usan todo el ancho. */
+@media (max-width: 680px) {
+  .help-intro, .help-grid { grid-template-columns: minmax(0, 1fr); }
+  .help-intro { gap: 12px; }
+  .help-mascot { width: min(100%, 150px); justify-self: center; }
+}

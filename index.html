@@ -38,7 +38,7 @@
       <!-- Formularios de acceso; todavía no conectados a autenticación. -->
       <section class="card" aria-labelledby="form-title">
         <h2 id="form-title">Tu próximo paso empieza aquí</h2>
-        <p class="card-subtitle">Accede a tu espacio de aprendizaje o crea una cuenta.</p>
+        <p class="card-subtitle">Explora las opciones de acceso a tu espacio de aprendizaje.</p>
         <div class="tabs" role="tablist" aria-label="Opciones de acceso">
           <button class="tab" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-panel">Iniciar sesión</button>
           <button class="tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="register-panel" tabindex="-1">Crear cuenta</button>
@@ -62,8 +62,9 @@
           <p class="form-hint">Tus datos no se guardan ni se envían a ningún servicio.</p>
         </form>
 
-        <!-- Formulario de creación de cuenta. -->
-        <form id="register-panel" role="tabpanel" aria-labelledby="register-tab" hidden novalidate>
+        <!-- Demostración del formulario de registro con acceso al panel. -->
+        <form id="register-panel" role="tabpanel" aria-labelledby="register-tab" aria-describedby="register-notice" hidden novalidate>
+          <p class="notice register-notice" id="register-notice">El registro aún no está habilitado. Usa datos de prueba para abrir la vista previa del panel.</p>
           <div class="field">
             <label for="register-name">Nombre</label>
             <input id="register-name" type="text" placeholder="Tu nombre" autocomplete="name" required>
@@ -79,8 +80,7 @@
               <button class="toggle-password" type="button" aria-controls="register-password" aria-pressed="false">Mostrar</button>
             </div>
           </div>
-          <button class="submit" type="submit">Crear cuenta</button>
-          <p class="notice" id="register-notice" role="status" aria-live="polite" hidden>El registro y el inicio de sesión todavía no están habilitados. Se conectarán cuando esté lista la base de datos.</p>
+          <button class="submit" type="submit">Continuar al panel</button>
           <p class="form-hint">Tus datos no se guardan ni se envían a ningún servicio.</p>
         </form>
       </section>

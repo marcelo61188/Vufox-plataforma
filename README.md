@@ -4,13 +4,13 @@ Plataforma educativa Vufox para estudiantes de soporte informático. La interfaz
 
 ## Estado actual
 
-La página presenta la plataforma y ofrece formularios de inicio de sesión y registro. La autenticación aún no está conectada: los formularios solo muestran un aviso y no guardan ni envían credenciales. No agregues servicios ni secretos hasta que el equipo acuerde e implemente esa etapa.
+La página presenta la plataforma y ofrece formularios de inicio de sesión y registro. El formulario de inicio de sesión muestra un aviso. El de registro valida los campos y abre una vista previa del panel. La creación de cuentas, el inicio de sesión y el envío de credenciales siguen pendientes de la integración.
 
 ## Abrir la página
 
 Abre index.html en un navegador. Mantén la estructura de carpetas para que funcionen las rutas relativas del logo, el favicon, los estilos y el JavaScript.
 
-Para abrir el panel del estudiante, abre dashboard.html. El acceso desde el formulario se conectará cuando esté disponible la autenticación.
+Para explorar el panel del estudiante, abre dashboard.html o elige **Crear cuenta** en index.html, completa el formulario con datos de prueba y pulsa **Continuar al panel**. En el menú del panel encontrarás **Ayuda**.
 
 Para probar el guardado de Mi perfil y verlo reflejado en el panel, abre ambas páginas desde un mismo servidor estático local. Al abrir archivos HTML directamente, cada navegador decide cómo aislar el almacenamiento de esos archivos.
 
@@ -25,7 +25,8 @@ Para probar el guardado de Mi perfil y verlo reflejado en el panel, abre ambas p
 - js/dashboard.js: presentación de datos, menús y navegación del panel.
 - pages/mi-perfil.html, css/profile.css y js/profile.js: edición y vista previa del perfil.
 - js/profile-data.js: catálogo de avatares y almacenamiento de preferencias del perfil.
-- pages/: páginas provisionales del panel y destinos alternativos para chatbot y notificaciones.
+- pages/ayuda.html y css/help.css: guía de uso y espacio para los contactos oficiales de soporte.
+- pages/: secciones del panel y destinos alternativos para chatbot y notificaciones.
 - pages/modulos/: una página provisional para cada uno de los siete módulos académicos.
 - css/pending.css: presentación adaptable de las páginas provisionales.
 - assets/icons/pending.svg: icono compartido de las páginas pendientes.
@@ -68,3 +69,9 @@ El panel emite el evento cancelable vufox:navigate al activar un enlace. Una fut
 ## Preferencias del perfil
 
 Mi perfil guarda en el navegador el nombre visible de hasta 32 caracteres, el identificador del avatar y el identificador opcional de un módulo de interés. Los avatares son recursos compartidos del proyecto. El formulario usa el adaptador de js/profile-data.js, que se puede sustituir al incorporar persistencia para cuentas.
+
+## Conectar la autenticación
+
+El punto de entrada del registro está en el envío de `register-panel` en js/app.js. Tras validar los campos, `openRegistrationPreview(form)` limpia el formulario y abre `dashboard.html?vista=registro`. Ese parámetro solo muestra el aviso de vista previa.
+
+Cuando exista el servicio de autenticación, reemplaza esa llamada por el registro a través del servicio, conserva los avisos de validación y muestra los errores que devuelva. Abre el panel privado cuando el servicio confirme una sesión válida. La protección del panel y de sus datos debe comprobar la sesión en el servidor. El panel puede recibir los datos del estudiante mediante `VufoxDashboard.render(contexto)`.

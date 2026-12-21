@@ -131,6 +131,7 @@
     .submit:active { transform: translateY(1px); }
     .notice { margin: 16px 0 0; padding: 12px 13px; border: 1px solid #f0c4c8; border-radius: 9px; color: #7f1721; background: #fff5f5; font-size: 13px; line-height: 1.5; }
     .notice[hidden] { display: none; }
+    .register-notice { margin: 0 0 16px; }
     .form-hint { margin: 14px 0 0; text-align: center; color: #89888d; font-size: 11px; line-height: 1.5; }
 /* Pie de página y accesibilidad del teclado. */
     footer { width: min(1160px, calc(100% - 48px)); margin: 0 auto; padding: 20px 0 24px; border-top: 1px solid var(--line); color: #85848a; font-size: 12px; }
@@ -162,4 +163,3 @@
   /* Pie de página y accesibilidad del teclado. */
     footer { width: calc(100% - 32px); }
     }
-  

@@ -145,6 +145,10 @@
   }).format(today);
   date.dateTime = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')].join('-');
 
+  // El parámetro activa el aviso de demostración, sin iniciar una sesión.
+  const preview = new URLSearchParams(window.location.search).get('vista') === 'registro';
+  document.getElementById('registration-preview').hidden = !preview;
+
   // Menús de cuenta y navegación para pantallas pequeñas.
   function closeAccount() {
     accountMenu.hidden = true;

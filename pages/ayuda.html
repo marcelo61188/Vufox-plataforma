@@ -4,28 +4,61 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171719">
+  <meta name="description" content="Conoce Vufox, encuentra respuestas sobre el panel del estudiante y consulta el espacio de soporte.">
   <title>Ayuda | Vufox</title>
   <link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="../css/pending.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/help.css">
 </head>
 <body>
   <!-- Marca y acceso al panel del estudiante. -->
-  <header class="pending-header">
-    <a class="pending-brand" href="../dashboard.html" aria-label="Vufox, inicio">vufox</a>
-    <span>Espacio de aprendizaje</span>
+  <header class="student-page-header">
+    <a class="student-page-brand" href="../dashboard.html" aria-label="Vufox, inicio">vufox</a>
+    <a class="student-page-back" href="../dashboard.html"><span aria-hidden="true">←</span> Volver al inicio</a>
   </header>
 
-  <!-- Espacio reservado para el diseño de esta página. -->
-  <main class="pending-main">
-    <section class="pending-card" aria-labelledby="page-title">
-      <div class="pending-icon" aria-hidden="true">
-        <img src="../assets/icons/pending.svg" alt="">
+  <main class="student-page-main help-main">
+    <!-- Presentación de la plataforma y del proyecto de grado. -->
+    <section class="help-intro" aria-labelledby="help-title">
+      <div>
+        <h1 id="help-title">Ayuda</h1>
+        <p><strong>Vufox</strong> es una plataforma web interactiva para aprender informática mediante lecciones, ejercicios prácticos y herramientas que permiten seguir el progreso de cada estudiante.</p>
+        <p>Fue creada por un grupo de estudiantes de la U.E.C.I.B.F. <strong>«Domingo Savio»</strong>, como parte de su proyecto de grado.</p>
+        <p class="help-slogan"><strong>Vufox: más que aprender, entender.</strong></p>
       </div>
-      <p class="pending-label">En preparación</p>
-      <h1 id="page-title">Ayuda</h1>
-      <p class="pending-message">Esta página todavía no está terminada.</p>
-      <a class="pending-back" href="../dashboard.html"><span aria-hidden="true">←</span> Volver al inicio</a>
+      <img class="help-mascot" src="../assets/images/mascota.webp" alt="">
     </section>
+
+    <div class="help-grid">
+      <!-- Guía de las funciones que se pueden explorar en esta versión. -->
+      <section class="insight-card help-guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">Cómo usar Vufox</h2>
+        <p>Consulta esta guía para orientarte en el panel, encontrar tus módulos y personalizar tu perfil.</p>
+
+        <details>
+          <summary>¿Dónde encuentro los módulos?</summary>
+          <p>En el panel encontrarás siete módulos de informática. Abre la tarjeta de un tema para ver su página. Las lecciones y los ejercicios se incorporarán más adelante.</p>
+          <a href="../dashboard.html#modules-title">Ver los módulos</a>
+        </details>
+        <details>
+          <summary>¿Cómo personalizo mi perfil?</summary>
+          <p>En Mi perfil puedes cambiar tu nombre visible, elegir un avatar y seleccionar un módulo de interés. Los cambios se guardan en tu navegador.</p>
+          <a href="./mi-perfil.html">Abrir Mi perfil</a>
+        </details>
+        <details>
+          <summary>¿Cuándo podré crear una cuenta y ver mi progreso?</summary>
+          <p>Por ahora, el formulario de registro abre una vista previa del panel. Las cuentas y el seguimiento del progreso estarán disponibles cuando se conecte la base de datos y se publiquen las actividades.</p>
+          <a href="../index.html">Ir a la página de acceso</a>
+        </details>
+      </section>
+
+      <!-- Agregar aquí los canales oficiales cuando el equipo los defina. -->
+      <aside class="insight-card help-support" aria-labelledby="support-title">
+        <h2 id="support-title">Soporte al cliente</h2>
+        <p>Este espacio está reservado para el contacto de soporte de Vufox. Aquí podrás encontrar ayuda con el acceso, reportar errores o enviar sugerencias.</p>
+        <p class="help-contact">Publicaremos aquí los canales de atención cuando estén disponibles.</p>
+      </aside>
+    </div>
   </main>
 </body>
 </html>

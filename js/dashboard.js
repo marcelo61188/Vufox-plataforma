@@ -114,16 +114,24 @@
     });
   }
 
-  // Punto de integración para la cuenta y el progreso cuando estén disponibles.
-  function render(context = {}) {
-    currentContext = context || {};
-    const name = typeof currentContext.studentName === 'string' ? currentContext.studentName.trim() : '';
+  // La identidad local completa el saludo cuando no hay una cuenta conectada.
+  function renderIdentity() {
+    const profile = window.VufoxProfile.load();
+    const accountName = typeof currentContext.studentName === 'string' ? currentContext.studentName.trim() : '';
+    const name = accountName || profile.displayName;
     document.getElementById('account-name').textContent = name || 'Estudiante';
+    document.getElementById('account-avatar').dataset.avatar = profile.avatarId;
     const heading = document.getElementById('welcome-title');
     heading.replaceChildren(document.createTextNode(name ? '¡Hola, ' + name + '! ' : '¡Hola! '));
     const spark = element('span', '', '✦');
     spark.setAttribute('aria-hidden', 'true');
     heading.append(spark);
+  }
+
+  // Punto de integración para la cuenta y el progreso cuando estén disponibles.
+  function render(context = {}) {
+    currentContext = context || {};
+    renderIdentity();
     renderModules();
     renderProgress();
     renderActivity();
@@ -136,6 +144,10 @@
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
   }).format(today);
   date.dateTime = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')].join('-');
+
+  // El parámetro activa el aviso de demostración, sin iniciar una sesión.
+  const preview = new URLSearchParams(window.location.search).get('vista') === 'registro';
+  document.getElementById('registration-preview').hidden = !preview;
 
   // Menús de cuenta y navegación para pantallas pequeñas.
   function closeAccount() {
@@ -241,4 +253,7 @@
 
   window.VufoxDashboard = { render };
   render(window.VufoxDashboardContext);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) renderIdentity();
+  });
 })();

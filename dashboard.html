@@ -67,19 +67,22 @@
           <a class="icon-button notification-button" href="./pages/notificaciones.html" data-destination="notifications" data-panel="notifications-panel" aria-label="Notificaciones" aria-haspopup="dialog" aria-controls="notifications-panel"><svg class="icon"><use href="#i-bell"/></svg></a>
           <div class="account">
             <button class="account-toggle" type="button" aria-expanded="false" aria-controls="account-menu">
-              <span class="avatar"><svg class="icon"><use href="#i-user"/></svg></span>
+              <span class="avatar avatar-art" id="account-avatar" data-avatar="fox" aria-hidden="true"></span>
               <span class="account-text"><strong id="account-name">Estudiante</strong><small>Estudiante</small></span>
               <svg class="icon chevron"><use href="#i-chevron"/></svg>
             </button>
             <div class="account-menu" id="account-menu" hidden>
               <a href="./pages/mi-perfil.html" data-destination="profile">Mi perfil</a>
-              <a href="./pages/cerrar-sesion.html" data-destination="logout">Cerrar sesión</a>
+              <a href="./index.html?tab=registro" data-destination="logout">Cerrar sesión</a>
             </div>
           </div>
         </div>
       </header>
 
       <main class="dashboard-main">
+        <!-- Estado de acceso para quienes llegan desde el formulario de registro. -->
+        <p class="dashboard-preview" id="registration-preview" hidden><strong>Vista previa del panel.</strong> Podrás crear una cuenta cuando se habilite el registro.</p>
+
         <!-- Saludo y fecha generada desde el dispositivo. -->
         <section class="welcome" aria-labelledby="welcome-title">
           <time id="today"></time>
@@ -173,6 +176,7 @@
 
   <!-- El catálogo y la navegación se cargan en este orden. -->
   <script src="./js/dashboard-data.js" defer></script>
+  <script src="./js/profile-data.js" defer></script>
   <script src="./js/dashboard.js" defer></script>
 </body>
 </html>

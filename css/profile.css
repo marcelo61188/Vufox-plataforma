@@ -1,0 +1,93 @@
+/* Distribución del perfil. */
+.profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* Vista previa y avatares. */
+.profile-preview {
+  padding: 26px 22px;
+  text-align: center;
+  background: linear-gradient(165deg, #fff0ee, var(--surface) 55%);
+}
+.profile-portrait { display: block; width: 112px; height: 112px; margin: 0 auto 16px; }
+.profile-preview h2 { overflow-wrap: anywhere; }
+.profile-role { margin: 0; color: var(--muted); font-size: 14px; }
+.preview-interest { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.preview-interest p { margin: 0 0 4px; color: var(--muted); font-size: 13px; }
+.preview-interest strong { font-size: 14px; line-height: 1.45; }
+.avatar-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.avatar-fieldset legend { padding: 0; font-weight: 750; }
+.avatar-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.avatar-choice {
+  display: grid;
+  position: relative;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.avatar-choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.avatar-choice .avatar-art { width: min(100%, 62px); aspect-ratio: 1; }
+.avatar-choice:hover { border-color: #e2a5aa; }
+.avatar-choice:has(input:checked) {
+  border-color: var(--red-dark);
+  color: var(--red-dark);
+  background: #fcebed;
+  box-shadow: inset 0 0 0 1px var(--red-dark);
+}
+.avatar-choice:has(input:focus-visible) { outline: 3px solid #e66c77; outline-offset: 3px; }
+
+/* Datos editables y avisos de guardado. */
+.profile-form { display: grid; gap: 20px; padding: clamp(16px, 3vw, 28px); }
+.profile-field { display: grid; gap: 6px; }
+.profile-field label { font-size: 14px; font-weight: 750; }
+.profile-field label span { color: var(--muted); font-weight: 500; }
+.profile-field input, .profile-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 9px 12px;
+  border: 1px solid #b9b3b6;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.profile-field input:focus-visible, .profile-field select:focus-visible {
+  outline: 3px solid #e66c77;
+  outline-offset: 2px;
+}
+.profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.profile-actions .primary-button { min-height: 44px; }
+.profile-hint, .profile-status { margin: 0; font-size: 13px; line-height: 1.45; }
+.profile-hint { color: var(--muted); }
+.profile-status:empty { margin-top: -20px; }
+.profile-status[data-state="saved"] { color: #246147; }
+.profile-status[data-state="error"] { color: var(--red-dark); }
+
+/* El formulario pasa a una sola columna en celular. */
+@media (max-width: 680px) {
+  .profile-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .profile-portrait { width: 88px; height: 88px; }
+}

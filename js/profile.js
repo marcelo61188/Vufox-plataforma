@@ -61,6 +61,7 @@
       const saved = save(readForm());
       nameInput.value = saved.displayName;
       renderPreview(saved);
+      window.SoinStudentLayout.renderAccount();
       status.dataset.state = 'saved';
       status.textContent = 'Cambios guardados en este navegador.';
     } catch {

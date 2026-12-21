@@ -16,6 +16,11 @@
       });
     }
 
+    // El menú de cuenta abre directamente la pestaña de registro.
+    if (new URLSearchParams(window.location.search).get('tab') === 'registro') {
+      selectTab(document.getElementById('register-tab'));
+    }
+
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => selectTab(tab));
       tab.addEventListener('keydown', (event) => {

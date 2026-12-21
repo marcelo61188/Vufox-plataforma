@@ -62,7 +62,7 @@ El panel muestra un guion cuando todavía no conoce el progreso. La integración
 
 Los enlaces del panel abren páginas individuales, excepto Chatbot y Notificaciones, que se muestran en barras laterales. Ambas barras se cierran con el botón de cierre, la tecla Escape o un clic fuera de ellas. Sus páginas en pages/ sirven como alternativa si el navegador no admite los diálogos. Las demás páginas pendientes muestran un aviso y un enlace para volver al panel.
 
-Para diseñar una sección, edita su archivo HTML y conserva o reemplaza los estilos compartidos de css/pending.css según sea necesario. Las páginas de módulos están en pages/modulos/. El cierre de sesión y la continuación del aprendizaje siguen pendientes de integración.
+Para diseñar una sección, edita su archivo HTML y conserva o reemplaza los estilos compartidos de css/pending.css según sea necesario. Las páginas de módulos están en pages/modulos/. En la vista previa, **Cerrar sesión** vuelve a la pestaña **Crear cuenta**. La gestión de sesiones y la continuación del aprendizaje siguen pendientes de integración.
 
 El panel emite el evento cancelable vufox:navigate al activar un enlace. Una futura integración puede llamar a preventDefault() para gestionar la navegación. El evento incluye destination, href, moduleId y nextLesson cuando corresponda. Sin una integración, se abre la página enlazada o la barra lateral correspondiente.
 

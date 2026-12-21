@@ -4,28 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171719">
-  <title>Mis logros | Vufox</title>
+  <title>Mis logros | Soin</title>
   <link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="../css/pending.css">
+  <link rel="stylesheet" href="../css/dashboard.css?v=2">
+  <link rel="stylesheet" href="../css/pending.css?v=2">
+  <script src="../js/dashboard-data.js?v=2" defer></script>
+  <script src="../js/profile-data.js" defer></script>
+  <script src="../js/student-layout.js" defer></script>
 </head>
-<body>
-  <!-- Marca y acceso al panel del estudiante. -->
-  <header class="pending-header">
-    <a class="pending-brand" href="../dashboard.html" aria-label="Vufox, inicio">vufox</a>
-    <span>Espacio de aprendizaje</span>
-  </header>
-
-  <!-- Espacio reservado para el diseño de esta página. -->
-  <main class="pending-main">
-    <section class="pending-card" aria-labelledby="page-title">
-      <div class="pending-icon" aria-hidden="true">
-        <img src="../assets/icons/pending.svg" alt="">
-      </div>
-      <p class="pending-label">En preparación</p>
-      <h1 id="page-title">Mis logros</h1>
-      <p class="pending-message">Esta página todavía no está terminada.</p>
-      <a class="pending-back" href="../dashboard.html"><span aria-hidden="true">←</span> Volver al inicio</a>
-    </section>
-  </main>
+<body data-student-section="achievements">
+  <div class="dashboard-shell">
+    <div class="workspace">
+      <!-- Espacio reservado para el diseño de esta página. -->
+      <main class="pending-main">
+        <section class="pending-card" aria-labelledby="page-title">
+          <div class="pending-icon" aria-hidden="true">
+            <img src="../assets/icons/pending.svg" alt="">
+          </div>
+          <p class="pending-label">En preparación</p>
+          <h1 id="page-title">Mis logros</h1>
+          <p class="pending-message">Esta página todavía no está terminada.</p>
+          <a class="pending-back" href="../dashboard.html"><span aria-hidden="true">←</span> Volver al inicio</a>
+        </section>
+      </main>
+    </div>
+  </div>
 </body>
 </html>

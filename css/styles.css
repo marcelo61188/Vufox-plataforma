@@ -61,12 +61,12 @@
       align-items: center; column-gap: clamp(16px, 2.5vw, 28px);
     }
     .logo-visual {
-      grid-column: 1; grid-row: 1 / span 5;
+      grid-column: 1; grid-row: 1 / span 4;
       width: 100%; padding: 9px; border: 1px solid rgba(201,35,50,.13);
       border-radius: 20px; background: rgba(255,255,255,.92);
       box-shadow: 0 16px 38px rgba(64,20,25,.12);
     }
-    .logo-visual img { display: block; width: 100%; height: auto; border-radius: 13px; }
+    .logo-visual img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 13px; }
     .intro > :not(.logo-visual) { grid-column: 2; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 9px;
@@ -79,14 +79,6 @@
     h1 span { color: var(--red); }
     .slogan { margin: 0 0 20px; color: #37373c; font-size: clamp(18px, 2vw, 22px); font-weight: 650; letter-spacing: -.025em; }
     .description { margin: 0; max-width: 500px; color: var(--muted); font-size: 16px; line-height: 1.8; }
-    .learning-note {
-      display: flex; align-items: center; gap: 13px; margin-top: 34px;
-      color: #46464c; font-size: 13px; font-weight: 600;
-      width: fit-content; padding: 9px 15px 9px 9px;
-      border: 1px solid rgba(201,35,50,.1); border-radius: 14px;
-      background: rgba(255,255,255,.76);
-    }
-    .note-icon { width: 35px; height: 35px; display: grid; place-items: center; flex: 0 0 35px; color: var(--red); background: #fff0f1; border-radius: 11px; }
 /* Panel de acceso y controles de los formularios. */
     .card {
       position: relative; overflow: hidden;
@@ -142,10 +134,9 @@
     main { grid-template-columns: 1fr; gap: 35px; width: min(600px, calc(100% - 40px)); padding: 38px 0 44px; }
   /* Presentación, logotipo y texto introductorio. */
     .intro { max-width: none; padding: 0; grid-template-columns: minmax(96px, .42fr) minmax(0, 1fr); gap: 10px 16px; }
-      .logo-visual { grid-row: 1 / span 5; padding: 6px; border-radius: 15px; }
+      .logo-visual { padding: 6px; border-radius: 15px; }
       .logo-visual img { border-radius: 10px; }
       h1 { margin: 12px 0 10px; font-size: clamp(30px, 6vw, 42px); }
-      .learning-note { margin-top: 22px; }
   /* Panel de acceso y controles de los formularios. */
     .card { max-width: none; justify-self: stretch; }
   /* Pie de página y accesibilidad del teclado. */

@@ -4,64 +4,63 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171719">
-  <title>Mi perfil | Vufox</title>
+  <title>Mi perfil | Soin</title>
   <link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/dashboard.css?v=2">
   <link rel="stylesheet" href="../css/profile.css">
-  <script src="../js/dashboard-data.js" defer></script>
+  <script src="../js/dashboard-data.js?v=2" defer></script>
   <script src="../js/profile-data.js" defer></script>
-  <script src="../js/profile.js" defer></script>
+  <script src="../js/student-layout.js" defer></script>
+  <script src="../js/profile.js?v=2" defer></script>
 </head>
-<body>
-  <!-- Encabezado y regreso al panel del estudiante. -->
-  <header class="student-page-header">
-    <a class="student-page-brand" href="../dashboard.html" aria-label="Vufox, inicio">vufox</a>
-    <a class="student-page-back" href="../dashboard.html"><span aria-hidden="true">←</span> Volver al inicio</a>
-  </header>
+<body data-student-section="profile">
+  <div class="dashboard-shell">
+    <div class="workspace">
+      <main class="student-page-main">
+        <h1>Mi perfil</h1>
+        <noscript><p>Activa JavaScript para editar tu perfil.</p></noscript>
 
-  <main class="student-page-main">
-    <h1>Mi perfil</h1>
-    <noscript><p>Activa JavaScript para editar tu perfil.</p></noscript>
+        <!-- La vista previa refleja los cambios antes de guardarlos. -->
+        <div class="profile-grid" id="profile-editor" hidden>
+          <section class="insight-card profile-preview" aria-label="Vista previa del perfil">
+            <span class="avatar-art profile-portrait" id="preview-avatar" data-avatar="fox" aria-hidden="true"></span>
+            <h2 id="preview-name">Estudiante</h2>
+            <p class="profile-role">Estudiante de Soin</p>
+            <div class="preview-interest" id="preview-interest" hidden>
+              <p>Módulo de interés</p>
+              <strong id="preview-module"></strong>
+            </div>
+          </section>
 
-    <!-- La vista previa refleja los cambios antes de guardarlos. -->
-    <div class="profile-grid" id="profile-editor" hidden>
-      <section class="insight-card profile-preview" aria-label="Vista previa del perfil">
-        <span class="avatar-art profile-portrait" id="preview-avatar" data-avatar="fox" aria-hidden="true"></span>
-        <h2 id="preview-name">Estudiante</h2>
-        <p class="profile-role">Estudiante de Vufox</p>
-        <div class="preview-interest" id="preview-interest" hidden>
-          <p>Módulo de interés</p>
-          <strong id="preview-module"></strong>
+          <!-- Solo se eligen avatares incluidos con Soin. -->
+          <form class="insight-card profile-form" id="profile-form">
+            <fieldset class="avatar-fieldset">
+              <legend>Elige tu avatar</legend>
+              <div class="avatar-options" id="avatar-options"></div>
+            </fieldset>
+
+            <div class="profile-field">
+              <label for="display-name">Nombre visible</label>
+              <input id="display-name" type="text" placeholder="Ej. Alex" autocomplete="off" aria-describedby="name-hint">
+              <p class="profile-hint" id="name-hint">Puedes usar un apodo de hasta 32 caracteres.</p>
+            </div>
+
+            <div class="profile-field">
+              <label for="favorite-module">Módulo de interés <span>(opcional)</span></label>
+              <select id="favorite-module">
+                <option value="">Sin preferencia</option>
+              </select>
+            </div>
+
+            <div class="profile-actions">
+              <button class="primary-button" type="submit">Guardar cambios</button>
+              <p class="profile-hint">Tus cambios se guardan en este navegador.</p>
+            </div>
+            <p class="profile-status" id="profile-status" role="status"></p>
+          </form>
         </div>
-      </section>
-
-      <!-- Solo se eligen avatares incluidos con Vufox. -->
-      <form class="insight-card profile-form" id="profile-form">
-        <fieldset class="avatar-fieldset">
-          <legend>Elige tu avatar</legend>
-          <div class="avatar-options" id="avatar-options"></div>
-        </fieldset>
-
-        <div class="profile-field">
-          <label for="display-name">Nombre visible</label>
-          <input id="display-name" type="text" placeholder="Ej. Alex" autocomplete="off" aria-describedby="name-hint">
-          <p class="profile-hint" id="name-hint">Puedes usar un apodo de hasta 32 caracteres.</p>
-        </div>
-
-        <div class="profile-field">
-          <label for="favorite-module">Módulo de interés <span>(opcional)</span></label>
-          <select id="favorite-module">
-            <option value="">Sin preferencia</option>
-          </select>
-        </div>
-
-        <div class="profile-actions">
-          <button class="primary-button" type="submit">Guardar cambios</button>
-          <p class="profile-hint">Tus cambios se guardan en este navegador.</p>
-        </div>
-        <p class="profile-status" id="profile-status" role="status"></p>
-      </form>
+      </main>
     </div>
-  </main>
+  </div>
 </body>
 </html>

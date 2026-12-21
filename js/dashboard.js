@@ -2,15 +2,10 @@
   // Referencias de la interfaz y datos disponibles para esta vista.
   const modules = window.VUFOX_MODULES;
   const grid = document.getElementById('module-grid');
-  const accountToggle = document.querySelector('.account-toggle');
-  const accountMenu = document.getElementById('account-menu');
-  const menuToggle = document.querySelector('.menu-toggle');
-  const mobileLayout = window.matchMedia('(max-width: 760px)');
   const svgNS = 'http://www.w3.org/2000/svg';
   let currentContext = {};
-  let panelTrigger = null;
 
-  // Los iconos se reutilizan desde la biblioteca incluida en dashboard.html.
+  // Los iconos se reutilizan desde la biblioteca del diseño compartido.
   function createIcon(name) {
     const svg = document.createElementNS(svgNS, 'svg');
     const use = document.createElementNS(svgNS, 'use');
@@ -58,6 +53,7 @@
       icon.append(createIcon(module.icon));
       const copy = element('span');
       copy.append(element('span', 'module-title', module.title));
+      copy.append(element('span', 'module-description', module.description));
       const lessons = progress.total === null ? 'Lecciones por definir' : progress.total + ' lecciones';
       const duration = progress.minutes === null ? 'Duración por definir' : progress.minutes + ' min';
       copy.append(element('span', 'module-meta', lessons + ' · ' + duration));
@@ -67,7 +63,7 @@
       bar.style.width = (progress.percent ?? 0) + '%';
       track.append(bar);
       const progressText = progress.percent === null ? 'Progreso sin datos' : progress.percent + '% completado';
-      card.setAttribute('aria-label', module.title + '. ' + lessons + '. ' + duration + '. ' + progressText);
+      card.setAttribute('aria-label', module.title + '. ' + module.description + ' ' + lessons + '. ' + duration + '. ' + progressText);
       card.append(heading, track);
       grid.append(card);
     });
@@ -116,11 +112,7 @@
 
   // La identidad local completa el saludo cuando no hay una cuenta conectada.
   function renderIdentity() {
-    const profile = window.VufoxProfile.load();
-    const accountName = typeof currentContext.studentName === 'string' ? currentContext.studentName.trim() : '';
-    const name = accountName || profile.displayName;
-    document.getElementById('account-name').textContent = name || 'Estudiante';
-    document.getElementById('account-avatar').dataset.avatar = profile.avatarId;
+    const name = window.SoinStudentLayout.renderAccount(currentContext);
     const heading = document.getElementById('welcome-title');
     heading.replaceChildren(document.createTextNode(name ? '¡Hola, ' + name + '! ' : '¡Hola! '));
     const spark = element('span', '', '✦');
@@ -148,108 +140,6 @@
   // El parámetro activa el aviso de demostración, sin iniciar una sesión.
   const preview = new URLSearchParams(window.location.search).get('vista') === 'registro';
   document.getElementById('registration-preview').hidden = !preview;
-
-  // Menús de cuenta y navegación para pantallas pequeñas.
-  function closeAccount() {
-    accountMenu.hidden = true;
-    accountToggle.setAttribute('aria-expanded', 'false');
-  }
-
-  function setMobileMenu(open) {
-    document.body.classList.toggle('menu-open', open);
-    document.querySelector('.sidebar-backdrop').hidden = !open;
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    if (open) document.querySelector('.side-nav .active').focus();
-  }
-
-  accountToggle.addEventListener('click', () => {
-    const open = accountMenu.hidden;
-    accountMenu.hidden = !open;
-    accountToggle.setAttribute('aria-expanded', String(open));
-  });
-  menuToggle.addEventListener('click', () => setMobileMenu(!document.body.classList.contains('menu-open')));
-  document.querySelector('.sidebar-close').addEventListener('click', () => {
-    setMobileMenu(false);
-    menuToggle.focus();
-  });
-  document.querySelector('.sidebar-backdrop').addEventListener('click', () => {
-    setMobileMenu(false);
-    menuToggle.focus();
-  });
-  mobileLayout.addEventListener('change', () => setMobileMenu(false));
-  document.addEventListener('click', (event) => {
-    if (!event.target.closest('.account')) closeAccount();
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') return;
-    if (!accountMenu.hidden) {
-      closeAccount();
-      accountToggle.focus();
-    }
-    if (document.body.classList.contains('menu-open')) {
-      setMobileMenu(false);
-      menuToggle.focus();
-    }
-  });
-
-  // Los paneles usan diálogos nativos para mantener el foco dentro al abrirse.
-  document.querySelectorAll('.side-panel').forEach((panel) => {
-    panel.querySelector('[data-close-panel]').addEventListener('click', () => panel.close());
-    panel.addEventListener('click', (event) => {
-      if (event.target !== panel) return;
-      const bounds = panel.getBoundingClientRect();
-      if (event.clientX < bounds.left || event.clientX > bounds.right ||
-          event.clientY < bounds.top || event.clientY > bounds.bottom) panel.close();
-    });
-    panel.addEventListener('close', () => {
-      document.body.classList.remove('panel-open');
-      if (panelTrigger) {
-        const focusTarget = mobileLayout.matches && panelTrigger.closest('.sidebar') ? menuToggle : panelTrigger;
-        focusTarget.focus();
-      }
-      panelTrigger = null;
-    });
-  });
-
-  function openSidePanel(trigger) {
-    const panel = document.getElementById(trigger.dataset.panel);
-    if (!panel || typeof panel.showModal !== 'function') return false;
-    panelTrigger = trigger;
-    panel.showModal();
-    document.body.classList.add('panel-open');
-    return true;
-  }
-
-  // La navegación usa enlaces reales. Una integración futura puede cancelar
-  // el evento para abrir el destino mediante su propio sistema de rutas.
-  function navigate(trigger) {
-    const destination = trigger.dataset.destination;
-    const moduleId = trigger.dataset.moduleId;
-    const request = new CustomEvent('vufox:navigate', {
-      cancelable: true,
-      detail: {
-        destination,
-        moduleId,
-        href: trigger.href,
-        nextLesson: destination === 'continue' ? currentContext.nextLesson ?? null : null
-      }
-    });
-    return document.dispatchEvent(request);
-  }
-
-  document.addEventListener('click', (event) => {
-    const trigger = event.target.closest('[data-destination]');
-    if (!trigger || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    closeAccount();
-    setMobileMenu(false);
-    if (!navigate(trigger)) {
-      event.preventDefault();
-      return;
-    }
-    // Si el navegador no admite diálogos, el enlace abre la página provisional.
-    if (trigger.dataset.panel && openSidePanel(trigger)) event.preventDefault();
-  });
 
   window.VufoxDashboard = { render };
   render(window.VufoxDashboardContext);

@@ -1,6 +1,6 @@
-# Vufox
+# Soin
 
-Plataforma educativa Vufox para estudiantes de soporte informático. La interfaz está hecha con HTML, CSS y JavaScript nativos; no requiere instalar dependencias.
+Plataforma educativa para estudiantes de soporte informático en bachillerato. Sus módulos incluyen diagnóstico de equipos, mantenimiento, sistemas operativos y redes. La interfaz está hecha con HTML, CSS y JavaScript nativos; no requiere instalar dependencias.
 
 ## Estado actual
 
@@ -22,7 +22,8 @@ Para probar el guardado de Mi perfil y verlo reflejado en el panel, abre ambas p
 - dashboard.html: estructura del panel del estudiante.
 - css/dashboard.css: diseño adaptable del panel.
 - js/dashboard-data.js: catálogo de módulos académicos.
-- js/dashboard.js: presentación de datos, menús y navegación del panel.
+- js/dashboard.js: presentación de módulos, progreso y actividad.
+- js/student-layout.js: encabezado, menú, iconos y diálogos compartidos por las páginas internas.
 - pages/mi-perfil.html, css/profile.css y js/profile.js: edición y vista previa del perfil.
 - js/profile-data.js: catálogo de avatares y almacenamiento de preferencias del perfil.
 - pages/ayuda.html y css/help.css: guía de uso y espacio para los contactos oficiales de soporte.
@@ -32,7 +33,7 @@ Para probar el guardado de Mi perfil y verlo reflejado en el panel, abre ambas p
 - assets/icons/pending.svg: icono compartido de las páginas pendientes.
 - assets/images/mascota.webp: ilustración de la mascota.
 - assets/images/avatares.jpg: los cuatro avatares en una sola imagen optimizada.
-- assets/images/logo.jpg: logotipo de Vufox.
+- assets/images/logo.jpg: imagen original de la mascota usada como emblema de Soin.
 - assets/icons/favicon.ico: icono de la pestaña del navegador.
 - CONTRIBUTING.md: flujo de trabajo y formato de commits.
 - .gitignore: archivos locales que Git debe omitir.
@@ -60,11 +61,13 @@ Usa mensajes de commit en español o inglés, escritos como una acción y con un
 
 El panel muestra un guion cuando todavía no conoce el progreso. La integración futura puede llamar a VufoxDashboard.render(contexto) con studentName, moduleProgress, achievementCount, streakDays, nextAchievement y activities. Cada entrada de moduleProgress usa el identificador del catálogo y puede incluir lessonCount, completedCount y durationMinutes.
 
-Los enlaces del panel abren páginas individuales, excepto Chatbot y Notificaciones, que se muestran en barras laterales. Ambas barras se cierran con el botón de cierre, la tecla Escape o un clic fuera de ellas. Sus páginas en pages/ sirven como alternativa si el navegador no admite los diálogos. Las demás páginas pendientes muestran un aviso y un enlace para volver al panel.
+El panel y las páginas internas de `pages/` comparten el mismo encabezado y menú lateral. Para añadir una página interna, conserva los contenedores `dashboard-shell` y `workspace`. Carga `css/dashboard.css` y los scripts `dashboard-data.js`, `profile-data.js` y `student-layout.js` en ese orden. Usa `data-student-section` en `body` para marcar la opción activa y escribe el título con el formato «Nombre de página | Soin». La página de acceso usa su propio diseño.
+
+Chatbot y Notificaciones se muestran en barras laterales desde cualquier página interna. Ambas barras se cierran con el botón de cierre, la tecla Escape o un clic fuera de ellas. Sus páginas en pages/ sirven como alternativa si el navegador no admite los diálogos. Las demás páginas pendientes muestran un aviso y un enlace para volver al panel.
 
 Para diseñar una sección, edita su archivo HTML y conserva o reemplaza los estilos compartidos de css/pending.css según sea necesario. Las páginas de módulos están en pages/modulos/. En la vista previa, **Cerrar sesión** vuelve a la pestaña **Crear cuenta**. La gestión de sesiones y la continuación del aprendizaje siguen pendientes de integración.
 
-El panel emite el evento cancelable vufox:navigate al activar un enlace. Una futura integración puede llamar a preventDefault() para gestionar la navegación. El evento incluye destination, href, moduleId y nextLesson cuando corresponda. Sin una integración, se abre la página enlazada o la barra lateral correspondiente.
+Las páginas internas emiten el evento cancelable vufox:navigate al activar un enlace. Una futura integración puede llamar a preventDefault() para gestionar la navegación. El evento incluye destination, href, moduleId y nextLesson cuando corresponda. Sin una integración, se abre la página enlazada o la barra lateral correspondiente.
 
 ## Preferencias del perfil
 

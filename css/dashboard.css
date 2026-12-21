@@ -123,8 +123,6 @@ button:focus-visible, a:focus-visible {
 .motivation strong, .motivation span:not(.motivation-icon) { display: block; }
 .motivation strong { font-size: 13px; }
 .motivation div span { margin-top: 3px; font-size: 11px; color: #6b5c47; }
-.sidebar-backdrop, .menu-toggle, .sidebar-close { display: none; }
-
 /* Encabezado y menú de cuenta. */
 .workspace { min-width: 0; }
 .dashboard-header {
@@ -152,6 +150,7 @@ button:focus-visible, a:focus-visible {
 }
 .notification-button { background: #fff1d4; color: #82530e; }
 .icon-button:hover { filter: brightness(.96); }
+.sidebar-backdrop, .menu-toggle, .sidebar-close { display: none; }
 .account { position: relative; }
 .account-toggle {
   gap: 9px;
@@ -162,8 +161,18 @@ button:focus-visible, a:focus-visible {
   text-align: left;
 }
 .avatar { background: #fbe1e4; color: var(--red-dark); }
+.avatar { flex: 0 0 auto; }
+.avatar-art {
+  border-radius: 50%;
+  background-image: url("../assets/images/avatares.jpg");
+  background-size: 200% 200%;
+}
+.avatar-art[data-avatar="robot"] { background-position: 100% 0; }
+.avatar-art[data-avatar="monitor"] { background-position: 0 100%; }
+.avatar-art[data-avatar="cat"] { background-position: 100% 100%; }
+.account-text { min-width: 0; max-width: min(25vw, 220px); }
 .account-text strong, .account-text small { display: block; }
-.account-text strong { font-size: 14px; }
+.account-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
 .account-text small { margin-top: 2px; color: var(--muted); font-size: 11px; }
 .chevron { width: 16px; height: 16px; color: var(--muted); }
 .account-menu {
@@ -503,7 +512,7 @@ body.panel-open { overflow: hidden; }
   .breadcrumb > * { display: none; }
   .breadcrumb::after { content: "Inicio"; color: var(--ink); font-weight: 700; }
   .account-text { max-width: 85px; overflow: hidden; }
-  .account-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+  .account-text strong { font-size: 12px; }
   .account-text small, .chevron { display: none; }
   .icon-button, .avatar { width: 38px; height: 38px; }
   .welcome { margin-bottom: 18px; }

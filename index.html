@@ -44,16 +44,16 @@
           <button class="tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="register-panel" tabindex="-1">Crear cuenta</button>
         </div>
 
-        <!-- Formulario de inicio de sesión. -->
+        <!-- Los campos no tienen name mientras el acceso sea una vista provisional. -->
         <form id="login-panel" role="tabpanel" aria-labelledby="login-tab" novalidate>
           <div class="field">
             <label for="login-email">Correo electrónico</label>
-            <input id="login-email" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required>
+            <input id="login-email" type="email" placeholder="tu@correo.com" autocomplete="email" required>
           </div>
           <div class="field">
             <label for="login-password">Contraseña</label>
             <div class="password-wrap">
-              <input id="login-password" name="password" type="password" placeholder="Escribe tu contraseña" autocomplete="current-password" required>
+              <input id="login-password" type="password" placeholder="Escribe tu contraseña" autocomplete="current-password" required>
               <button class="toggle-password" type="button" aria-controls="login-password" aria-pressed="false">Mostrar</button>
             </div>
           </div>
@@ -66,16 +66,16 @@
         <form id="register-panel" role="tabpanel" aria-labelledby="register-tab" hidden novalidate>
           <div class="field">
             <label for="register-name">Nombre</label>
-            <input id="register-name" name="name" type="text" placeholder="Tu nombre" autocomplete="name" required>
+            <input id="register-name" type="text" placeholder="Tu nombre" autocomplete="name" required>
           </div>
           <div class="field">
             <label for="register-email">Correo electrónico</label>
-            <input id="register-email" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required>
+            <input id="register-email" type="email" placeholder="tu@correo.com" autocomplete="email" required>
           </div>
           <div class="field">
             <label for="register-password">Contraseña</label>
             <div class="password-wrap">
-              <input id="register-password" name="password" type="password" placeholder="Crea una contraseña" autocomplete="new-password" required>
+              <input id="register-password" type="password" placeholder="Crea una contraseña" autocomplete="new-password" required>
               <button class="toggle-password" type="button" aria-controls="register-password" aria-pressed="false">Mostrar</button>
             </div>
           </div>

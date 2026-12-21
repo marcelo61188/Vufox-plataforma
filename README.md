@@ -12,6 +12,8 @@ Abre index.html en un navegador. Mantén la estructura de carpetas para que func
 
 Para abrir el panel del estudiante, abre dashboard.html. El acceso desde el formulario se conectará cuando esté disponible la autenticación.
 
+Para probar el guardado de Mi perfil y verlo reflejado en el panel, abre ambas páginas desde un mismo servidor estático local. Al abrir archivos HTML directamente, cada navegador decide cómo aislar el almacenamiento de esos archivos.
+
 ## Estructura
 
 - index.html: contenido y estructura semántica de la página.
@@ -21,11 +23,14 @@ Para abrir el panel del estudiante, abre dashboard.html. El acceso desde el form
 - css/dashboard.css: diseño adaptable del panel.
 - js/dashboard-data.js: catálogo de módulos académicos.
 - js/dashboard.js: presentación de datos, menús y navegación del panel.
+- pages/mi-perfil.html, css/profile.css y js/profile.js: edición y vista previa del perfil.
+- js/profile-data.js: catálogo de avatares y almacenamiento de preferencias del perfil.
 - pages/: páginas provisionales del panel y destinos alternativos para chatbot y notificaciones.
 - pages/modulos/: una página provisional para cada uno de los siete módulos académicos.
 - css/pending.css: presentación adaptable de las páginas provisionales.
 - assets/icons/pending.svg: icono compartido de las páginas pendientes.
 - assets/images/mascota.webp: ilustración de la mascota.
+- assets/images/avatares.jpg: los cuatro avatares en una sola imagen optimizada.
 - assets/images/logo.jpg: logotipo de Vufox.
 - assets/icons/favicon.ico: icono de la pestaña del navegador.
 - CONTRIBUTING.md: flujo de trabajo y formato de commits.
@@ -59,3 +64,7 @@ Los enlaces del panel abren páginas individuales, excepto Chatbot y Notificacio
 Para diseñar una sección, edita su archivo HTML y conserva o reemplaza los estilos compartidos de css/pending.css según sea necesario. Las páginas de módulos están en pages/modulos/. El cierre de sesión y la continuación del aprendizaje siguen pendientes de integración.
 
 El panel emite el evento cancelable vufox:navigate al activar un enlace. Una futura integración puede llamar a preventDefault() para gestionar la navegación. El evento incluye destination, href, moduleId y nextLesson cuando corresponda. Sin una integración, se abre la página enlazada o la barra lateral correspondiente.
+
+## Preferencias del perfil
+
+Mi perfil guarda en el navegador el nombre visible de hasta 32 caracteres, el identificador del avatar y el identificador opcional de un módulo de interés. Los avatares son recursos compartidos del proyecto. El formulario usa el adaptador de js/profile-data.js, que se puede sustituir al incorporar persistencia para cuentas.

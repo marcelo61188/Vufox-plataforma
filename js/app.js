@@ -1,4 +1,3 @@
-
     // La interfaz no envía ni almacena credenciales. Aquí se podrá conectar
     // la autenticación cuando exista la base de datos.
     // Pestañas: sincronizan la opción seleccionada con su formulario.
@@ -55,7 +54,7 @@
       });
       form.querySelectorAll('input[required]').forEach((input) => {
         input.addEventListener('input', () => {
-          if (input.type === 'email' && input.value && !input.validity.valid) {
+          if (input.validity.typeMismatch) {
             input.setCustomValidity('Escribe un correo electrónico válido.');
           } else {
             input.setCustomValidity('');
@@ -63,4 +62,3 @@
         });
       });
     });
-  

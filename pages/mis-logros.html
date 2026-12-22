@@ -6,28 +6,72 @@
   <meta name="theme-color" content="#171719">
   <title>Mis logros | Soin</title>
   <link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="../css/dashboard.css?v=2">
-  <link rel="stylesheet" href="../css/pending.css?v=2">
+  <link rel="stylesheet" href="../css/dashboard.css?v=3">
+  <link rel="stylesheet" href="../css/achievements.css">
   <script src="../js/dashboard-data.js?v=2" defer></script>
+  <script src="../js/progress-data.js" defer></script>
   <script src="../js/profile-data.js" defer></script>
   <script src="../js/student-layout.js" defer></script>
+  <script src="../js/achievements.js" defer></script>
 </head>
 <body data-student-section="achievements">
   <div class="dashboard-shell">
     <div class="workspace">
-      <!-- Espacio reservado para el diseño de esta página. -->
-      <main class="pending-main">
-        <section class="pending-card" aria-labelledby="page-title">
-          <div class="pending-icon" aria-hidden="true">
-            <img src="../assets/icons/pending.svg" alt="">
+      <main class="student-page-main achievements-main">
+        <!-- Resumen de insignias y acceso al catálogo académico. -->
+        <section class="achievements-hero" aria-labelledby="page-title">
+          <div>
+            <h1 id="page-title">Mis logros</h1>
+            <p>Cada lección de soporte informático cuenta. Mira lo que has conseguido y cuál es tu próximo objetivo.</p>
+            <a class="primary-button" href="../dashboard.html#modules-title" data-destination="modules">
+              Explorar módulos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
           </div>
-          <p class="pending-label">En preparación</p>
-          <h1 id="page-title">Mis logros</h1>
-          <p class="pending-message">Esta página todavía no está terminada.</p>
-          <a class="pending-back" href="../dashboard.html"><span aria-hidden="true">←</span> Volver al inicio</a>
+          <div class="achievements-score">
+            <div class="score-medal" aria-hidden="true"><svg class="icon"><use href="#i-trophy"/></svg></div>
+            <strong id="earned-total">—</strong>
+            <span>Logros obtenidos</span>
+          </div>
+        </section>
+
+        <!-- Las insignias se calculan a partir del total de lecciones completadas. -->
+        <section class="achievements-section" aria-labelledby="badges-title">
+          <h2 id="badges-title">Tus insignias</h2>
+          <p class="section-subtitle" id="achievements-status">El avance aparecerá cuando haya datos de tus lecciones.</p>
+          <ul class="badge-grid" id="badge-list"></ul>
+        </section>
+
+        <!-- El porcentaje de cada módulo usa su propio total de lecciones. -->
+        <section class="achievements-section" aria-labelledby="track-title">
+          <h2 id="track-title">Avance por módulo</h2>
+          <ul class="insight-card achievement-modules" id="module-progress-list"></ul>
         </section>
       </main>
     </div>
   </div>
+
+  <!-- Plantillas para los hitos y el avance de cada módulo. -->
+  <template id="badge-template">
+    <li class="badge-card">
+      <span class="badge-icon" aria-hidden="true"><svg class="icon"><use></use></svg></span>
+      <h3></h3>
+      <p class="badge-target"></p>
+      <div class="track" aria-hidden="true"><span></span></div>
+      <p class="badge-status"></p>
+    </li>
+  </template>
+  <template id="module-progress-template">
+    <li>
+      <a class="achievement-module" data-destination="module">
+        <span class="module-icon" aria-hidden="true"><svg class="icon"><use></use></svg></span>
+        <span class="achievement-module-copy">
+          <strong></strong>
+          <span class="module-progress-text"></span>
+        </span>
+        <span class="track" aria-hidden="true"><span></span></span>
+        <svg class="icon module-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </li>
+  </template>
 </body>
 </html>

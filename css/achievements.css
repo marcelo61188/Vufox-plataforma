@@ -1,0 +1,115 @@
+/* Resumen visual, con el trofeo dibujado mediante los iconos del sitio. */
+.achievements-main { width: min(100%, 1280px); }
+.achievements-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 26px;
+  padding: clamp(22px, 5vw, 52px);
+  border: 1px solid #352328;
+  border-radius: var(--radius);
+  color: #fff;
+  background-color: #181519;
+  background-image:
+    radial-gradient(ellipse at 88% 50%, #8b243a 0, #521e2a 22%, transparent 57%),
+    repeating-linear-gradient(0deg, transparent 0 23px, #ffffff0d 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, #ffffff0d 23px 24px);
+  box-shadow: var(--shadow);
+}
+.achievements-hero h1 { margin: 0 0 10px; font-size: clamp(34px, 5vw, 56px); line-height: 1.05; }
+.achievements-hero p { max-width: 45ch; margin: 0 0 20px; color: #f4e2e5; line-height: 1.6; }
+.achievements-hero .primary-button { background: #fff; color: #781526; }
+.achievements-hero .primary-button:hover { background: #ffe1e5; }
+.achievements-score { display: grid; justify-items: center; gap: 4px; min-width: 145px; text-align: center; }
+.score-medal {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 7px;
+  border: 4px double #a75816;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #fff1bc, #eeb351);
+  color: #692b0a;
+  box-shadow: 0 0 0 8px #ffc57626, 0 0 0 17px #ffc57612;
+}
+.score-medal .icon { width: 47px; height: 47px; }
+.achievements-score strong { font-size: 28px; font-weight: 800; }
+.achievements-score > span { color: #f4e2e5; font-size: 13px; }
+
+/* Las insignias se distinguen por su icono, color y estado escrito. */
+.achievements-section { margin-top: clamp(24px, 4vw, 38px); }
+.achievements-section h2 { margin: 0 0 4px; font-size: 22px; letter-spacing: -.035em; }
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 14px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.badge-card {
+  display: flex;
+  flex-direction: column;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.badge-card[data-state="next"] { border-color: #e698a2; background: #fff7f7; }
+.badge-card[data-state="earned"] { border-color: #e9c06f; background: #fffaf0; }
+.badge-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: #f1eff2;
+  color: #55515d;
+}
+.badge-card[data-state="next"] .badge-icon { background: #fce1e5; color: var(--red-dark); }
+.badge-card[data-state="earned"] .badge-icon { background: #fbe1a7; color: #78500e; }
+.badge-card[data-state="earned"] .track span { background: var(--gold); }
+.badge-card h3 { margin: 0 0 5px; font-size: 16px; }
+.badge-target { margin: 0 0 13px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.badge-card .track { margin-top: auto; }
+.badge-status { margin: 9px 0 0; color: var(--muted); font-size: 12px; font-weight: 700; }
+.badge-card[data-state="next"] .badge-status { color: var(--red-dark); }
+.badge-card[data-state="earned"] .badge-status { color: #78500e; }
+
+/* Lista de módulos que conserva las etiquetas completas en pantallas pequeñas. */
+.achievement-modules { margin: 14px 0 0; padding: 5px 14px; list-style: none; }
+.achievement-modules li + li { border-top: 1px solid var(--line); }
+.achievement-module {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(65px, 24%) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 5px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.achievement-module:hover { background: #fff5f6; }
+.achievement-module-copy { display: grid; gap: 4px; }
+.achievement-module strong { font-size: 14px; line-height: 1.35; }
+.module-progress-text { color: var(--muted); font-size: 12px; }
+.module-arrow { width: 17px; height: 17px; color: var(--red-dark); }
+
+@media (max-width: 560px) {
+  .achievements-hero { grid-template-columns: minmax(0, 1fr); }
+  .achievements-score {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    gap: 3px 16px;
+    padding-top: 16px;
+    border-top: 1px solid #ffffff38;
+  }
+  .score-medal { grid-row: span 2; width: 52px; height: 52px; margin: 0; box-shadow: none; }
+  .score-medal .icon { width: 27px; height: 27px; }
+  .achievements-score strong { align-self: end; font-size: 23px; }
+  .achievement-module { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+  .achievement-module .track { grid-column: 2; grid-row: 2; }
+  .module-arrow { grid-column: 3; grid-row: 1; }
+}

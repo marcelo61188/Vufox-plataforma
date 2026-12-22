@@ -156,19 +156,20 @@ button:focus-visible, a:focus-visible {
   justify-content: space-between;
   gap: 15px;
   padding: 10px clamp(20px, 3vw, 44px);
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
+  background: #111;
+  color: #fff;
+  border-bottom: 2px solid var(--red);
 }
 .header-start, .header-actions, .breadcrumb, .account-toggle { display: flex; align-items: center; }
 .header-start, .header-actions { gap: 14px; }
 .header-start, .breadcrumb { min-width: 0; }
 .header-actions, .menu-toggle { flex: 0 0 auto; }
-.breadcrumb { gap: 10px; font-size: 13px; color: var(--muted); }
+.breadcrumb { gap: 10px; font-size: 13px; color: #c6c4cb; }
 .breadcrumb > a { text-decoration: none; }
 .breadcrumb > a:hover { text-decoration: underline; }
 .breadcrumb strong {
   overflow: hidden;
-  color: var(--ink);
+  color: #fff;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -191,7 +192,7 @@ button:focus-visible, a:focus-visible {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--ink);
+  color: inherit;
   text-align: left;
 }
 .avatar { background: #fbe1e4; color: var(--red-dark); }
@@ -206,7 +207,7 @@ button:focus-visible, a:focus-visible {
 .avatar-art[data-avatar="cat"] { background-position: 100% 100%; }
 .account-text { min-width: 0; max-width: min(25vw, 220px); }
 .account-text strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
-.chevron { width: 16px; height: 16px; color: var(--muted); }
+.chevron { width: 16px; height: 16px; color: #c6c4cb; }
 .account-menu {
   position: absolute;
   z-index: 5;
@@ -299,9 +300,7 @@ button:focus-visible, a:focus-visible {
 }
 .hero h2 { margin: 0 0 8px; font-size: clamp(25px, 2.7vw, 40px); line-height: 1.1; letter-spacing: -.055em; }
 .hero-copy > p { margin: 0; color: #62555a; font-size: 14px; line-height: 1.5; }
-.stars { color: var(--gold); font-size: 19px; letter-spacing: 1px; }
 .hero .primary-button { margin-top: 18px; }
-.stars.small { font-size: 12px; white-space: nowrap; letter-spacing: 0; }
 .primary-button {
   display: inline-flex;
   align-items: center;
@@ -434,6 +433,20 @@ button:focus-visible, a:focus-visible {
 .goal-content p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
 .goal-progress { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 11px; white-space: nowrap; }
 .goal-progress .track span { background: var(--gold); }
+.goal-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--red-dark);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.goal-link:hover { text-decoration: underline; }
+.goal-link .icon { width: 17px; height: 17px; }
 
 /* Barras laterales de notificaciones y chatbot. */
 .side-panel {

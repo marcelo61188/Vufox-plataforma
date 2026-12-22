@@ -23,6 +23,8 @@ Para probar el guardado de Mi perfil y verlo reflejado en el panel, abre ambas p
 - css/dashboard.css: diseño adaptable del panel.
 - js/dashboard-data.js: catálogo de módulos académicos.
 - js/dashboard.js: presentación de módulos, progreso y actividad.
+- js/progress-data.js: cálculo compartido del avance por lecciones y los hitos de logros.
+- pages/mis-logros.html, css/achievements.css y js/achievements.js: colección de insignias y avance por módulo.
 - js/student-layout.js: encabezado, menú, iconos y diálogos compartidos por las páginas internas.
 - pages/mi-perfil.html, css/profile.css y js/profile.js: edición y vista previa del perfil.
 - js/profile-data.js: catálogo de avatares y almacenamiento de preferencias del perfil.
@@ -59,7 +61,11 @@ Usa mensajes de commit en español o inglés, escritos como una acción y con un
 
 ## Datos del panel
 
-El panel muestra un guion cuando todavía no conoce el progreso. La integración futura puede llamar a VufoxDashboard.render(contexto) con studentName, moduleProgress, achievementCount, streakDays, nextAchievement y activities. Cada entrada de moduleProgress usa el identificador del catálogo y puede incluir lessonCount, completedCount y durationMinutes.
+El panel y Mis logros usan los mismos datos de avance. La integración puede entregar `window.VufoxDashboardContext` antes de cargar la interfaz o llamar a `VufoxDashboard.render(contexto)` en el panel y `SoinAchievements.render(contexto)` en Mis logros. El contexto del panel también admite `studentName`, `streakDays`, `nextLesson` y `activities`.
+
+Cada entrada de `moduleProgress` usa el identificador del catálogo y admite `lessonCount`, `completedCount` y `durationMinutes`. Usa cero como recuento de lecciones completadas si el estudiante todavía no ha terminado ninguna en ese módulo. Si faltan recuentos, se sigue mostrando el avance de los módulos con datos y el resumen general queda pendiente.
+
+Las insignias se desbloquean con 1, 5, 15 y 30 lecciones completadas. El catálogo de insignias está en el código y se comparte entre estudiantes. Cuando se conecte la base de datos, basta con registrar una vez cada lección completada por estudiante y contar esas lecciones por módulo. Las insignias, el porcentaje general y el próximo objetivo se calculan a partir de esos recuentos.
 
 El panel y las páginas internas de `pages/` comparten el mismo encabezado y menú lateral. Para añadir una página interna, conserva los contenedores `dashboard-shell` y `workspace`. Carga `css/dashboard.css` y los scripts `dashboard-data.js`, `profile-data.js` y `student-layout.js` en ese orden. Usa `data-student-section` en `body` para marcar la opción activa y escribe el título con el formato «Nombre de página | Soin». La página de acceso usa su propio diseño.
 

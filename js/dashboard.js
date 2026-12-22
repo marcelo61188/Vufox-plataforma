@@ -1,6 +1,6 @@
 (() => {
   // Referencias de la interfaz y datos disponibles para esta vista.
-  const modules = window.VUFOX_MODULES;
+  const { count, summarize, describeModule, formatLessons } = window.SoinProgress;
   const grid = document.getElementById('module-grid');
   const svgNS = 'http://www.w3.org/2000/svg';
   let currentContext = {};
@@ -23,27 +23,10 @@
     return node;
   }
 
-  // Solo se muestran cantidades válidas recibidas del futuro sistema de datos.
-  function count(value) {
-    return Number.isInteger(value) && value >= 0 ? value : null;
-  }
-
-  function moduleProgress(id) {
-    const data = currentContext.moduleProgress?.[id] || {};
-    const total = count(data.lessonCount);
-    const completed = count(data.completedCount);
-    const minutes = count(data.durationMinutes);
-    const percent = total > 0 && completed !== null
-      ? Math.round(Math.min(completed, total) / total * 100)
-      : null;
-    return { total, completed, minutes, percent };
-  }
-
   // Cada tarjeta puede solicitar su destino cuando exista la sección del módulo.
-  function renderModules() {
+  function renderModules(modules) {
     grid.replaceChildren();
     modules.forEach((module) => {
-      const progress = moduleProgress(module.id);
       const card = element('a', 'module-card');
       card.href = './pages/modulos/' + module.id + '.html';
       card.dataset.destination = 'module';
@@ -54,45 +37,43 @@
       const copy = element('span');
       copy.append(element('span', 'module-title', module.title));
       copy.append(element('span', 'module-description', module.description));
-      const lessons = progress.total === null ? 'Lecciones por definir' : progress.total + ' lecciones';
-      const duration = progress.minutes === null ? 'Duración por definir' : progress.minutes + ' min';
-      copy.append(element('span', 'module-meta', lessons + ' · ' + duration));
+      const progress = describeModule(module);
+      const duration = module.minutes === null ? '' : ' · ' + module.minutes + ' min';
+      copy.append(element('span', 'module-meta', progress + duration));
       heading.append(icon, copy);
       const track = element('span', 'track');
       const bar = element('span');
-      bar.style.width = (progress.percent ?? 0) + '%';
+      bar.style.width = (module.percent ?? 0) + '%';
       track.append(bar);
-      const progressText = progress.percent === null ? 'Progreso sin datos' : progress.percent + '% completado';
-      card.setAttribute('aria-label', module.title + '. ' + module.description + ' ' + lessons + '. ' + duration + '. ' + progressText);
       card.append(heading, track);
       grid.append(card);
     });
   }
 
   // El resumen se calcula a partir de las lecciones disponibles de todos los módulos.
-  function renderProgress() {
-    const progress = modules.map((module) => moduleProgress(module.id));
-    const known = progress.every((item) => item.total > 0 && item.completed !== null);
-    const total = known ? progress.reduce((sum, item) => sum + item.total, 0) : 0;
-    const completed = known ? progress.reduce((sum, item) => sum + Math.min(item.completed, item.total), 0) : 0;
-    const completedModules = known ? progress.filter((item) => item.completed >= item.total).length : null;
-    const percent = known ? Math.round(completed / total * 100) : null;
+  function renderProgress({ total, completed, percent, earnedCount, nextAchievement }) {
     const ring = document.getElementById('progress-ring');
     ring.style.setProperty('--progress', (percent ?? 0) + '%');
     ring.setAttribute('aria-label', percent === null ? 'Progreso sin datos' : percent + ' por ciento completado');
     document.getElementById('progress-percent').textContent = percent === null ? '—' : percent + '%';
-    document.getElementById('completed-modules').textContent = completedModules ?? '—';
-    document.getElementById('achievement-count').textContent = count(currentContext.achievementCount) ?? '—';
+    document.getElementById('completed-lessons').textContent = completed ?? '—';
+    const totalLabel = document.getElementById('total-lessons');
+    totalLabel.hidden = total === null;
+    totalLabel.textContent = total === null ? '' : 'de ' + total;
+    document.getElementById('achievement-count').textContent = earnedCount ?? '—';
     document.getElementById('streak-count').textContent = count(currentContext.streakDays) ?? '—';
 
-    // La meta inicial es provisional hasta disponer del sistema de logros.
-    const goal = currentContext.nextAchievement;
-    const target = count(goal?.target) || 3;
-    const value = count(goal?.current) ?? completedModules;
-    document.getElementById('goal-name').textContent = goal?.name || 'Aprendiz constante';
-    document.getElementById('goal-description').textContent = goal?.description || 'Completa ' + target + ' módulos para alcanzar esta meta inicial.';
-    document.getElementById('goal-count').textContent = (value ?? '—') + ' / ' + target;
-    document.getElementById('goal-bar').style.width = Math.min((value ?? 0) / target * 100, 100) + '%';
+    // La próxima meta se elige del mismo catálogo de Mis logros.
+    document.getElementById('goal-title').textContent = nextAchievement ? 'Tu próximo logro' : 'Tus logros';
+    document.getElementById('goal-progress').hidden = !nextAchievement;
+    document.getElementById('goal-name').textContent = nextAchievement?.name ?? 'Alcanzaste todos los logros';
+    document.getElementById('goal-description').textContent = nextAchievement
+      ? 'Completa ' + formatLessons(nextAchievement.target) + ' en total.'
+      : 'Consulta tus insignias en Mis logros.';
+    if (nextAchievement) {
+      document.getElementById('goal-count').textContent = (completed ?? '—') + ' de ' + nextAchievement.target;
+      document.getElementById('goal-bar').style.width = ((completed ?? 0) / nextAchievement.target * 100) + '%';
+    }
   }
 
   // La actividad se presenta como texto, sin interpretar contenido externo como HTML.
@@ -124,8 +105,9 @@
   function render(context = {}) {
     currentContext = context || {};
     renderIdentity();
-    renderModules();
-    renderProgress();
+    const progress = summarize(currentContext.moduleProgress);
+    renderModules(progress.modules);
+    renderProgress(progress);
     renderActivity();
   }
 

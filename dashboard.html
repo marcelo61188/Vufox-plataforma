@@ -6,11 +6,12 @@
   <meta name="theme-color" content="#171719">
   <title>Mi espacio de aprendizaje | Soin</title>
   <link rel="icon" href="./assets/icons/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="./css/dashboard.css?v=2">
+  <link rel="stylesheet" href="./css/dashboard.css?v=3">
   <script src="./js/dashboard-data.js?v=2" defer></script>
+  <script src="./js/progress-data.js" defer></script>
   <script src="./js/profile-data.js" defer></script>
   <script src="./js/student-layout.js" defer></script>
-  <script src="./js/dashboard.js?v=2" defer></script>
+  <script src="./js/dashboard.js?v=3" defer></script>
 </head>
 <body data-student-section="home">
   <div class="dashboard-shell">
@@ -57,10 +58,10 @@
           <aside class="insights" aria-label="Resumen del aprendizaje">
             <section class="insight-card">
               <h2>Tu progreso</h2>
-              <p class="section-subtitle">¡Vas por muy buen camino!</p>
+              <p class="section-subtitle">Avance general de lecciones</p>
               <div class="progress-summary">
                 <div class="progress-ring" id="progress-ring"><span id="progress-percent">—</span></div>
-                <div><p class="metric-label">Módulos completados</p><p class="metric-value"><strong id="completed-modules">—</strong> <span>de 7</span></p><div class="stars small" aria-hidden="true">★ ★ ★ ★ ★</div></div>
+                <div><p class="metric-label">Lecciones completadas</p><p class="metric-value"><strong id="completed-lessons">—</strong> <span id="total-lessons" hidden></span></p></div>
               </div>
               <div class="stats">
                 <div><svg class="icon"><use href="#i-book"/></svg><strong id="module-count">7</strong><span>Módulos disponibles</span></div>
@@ -69,12 +70,13 @@
               </div>
             </section>
             <section class="insight-card goal-card">
-              <h2>Tu próximo logro</h2>
+              <h2 id="goal-title">Tu próximo logro</h2>
               <div class="goal-content">
                 <span class="goal-icon"><svg class="icon"><use href="#i-trophy"/></svg></span>
-                <div><strong id="goal-name">Aprendiz constante</strong><p id="goal-description">Completa 3 módulos para alcanzar esta meta inicial.</p></div>
+                <div><strong id="goal-name">Primer paso</strong><p id="goal-description">Completa tu primera lección.</p></div>
               </div>
-              <div class="goal-progress"><div class="track"><span id="goal-bar"></span></div><span id="goal-count">— / 3</span></div>
+              <div class="goal-progress" id="goal-progress"><div class="track" aria-hidden="true"><span id="goal-bar"></span></div><span id="goal-count">— de 1</span></div>
+              <a class="goal-link" href="./pages/mis-logros.html" data-destination="achievements">Ver mis logros <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </section>
           </aside>
         </div>

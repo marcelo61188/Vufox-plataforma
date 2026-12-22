@@ -6,16 +6,20 @@
   --red: #c92332;
   --red-dark: #a91927;
   --surface: #fff;
+  --header-bg: #111;
+  --header-height: 74px;
   --canvas: #f5f3f2;
   --line: #e8e3e2;
   --gold: #d99622;
   --radius: 20px;
   --shadow: 0 8px 24px rgba(48, 31, 32, .07);
   --sidebar-width: 236px;
+  --sidebar-gutter: 16px;
 }
 
 /* Base, iconos y estados de interacción. */
 * { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--header-height) + 12px); }
 body {
   margin: 0;
   min-width: 320px;
@@ -64,20 +68,26 @@ button:focus-visible, a:focus-visible {
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding: 20px 16px;
+  padding: 0 var(--sidebar-gutter) 20px;
   background: var(--surface);
   border-right: 1px solid var(--line);
   overflow-y: auto;
 }
+/* La franja de marca ocupa todo el ancho del menú. */
 .sidebar-brand {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 12px;
-  min-height: 70px;
-  margin: 0 0 14px;
-  padding: 0 6px;
+  min-height: var(--header-height);
+  margin: 0 calc(-1 * var(--sidebar-gutter)) 14px;
+  padding: 0 calc(var(--sidebar-gutter) + 6px);
+  border-bottom: 2px solid var(--red);
+  background: var(--header-bg);
+  color: #fff;
   text-decoration: none;
 }
+.sidebar-brand:focus-visible { outline-offset: -4px; }
 .sidebar-mark {
   display: block;
   flex: 0 0 44px;
@@ -89,7 +99,7 @@ button:focus-visible, a:focus-visible {
 .sidebar-mark img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; }
 .sidebar-brand strong, .sidebar-brand small { display: block; }
 .sidebar-brand strong { font-size: 27px; line-height: 1; letter-spacing: -.05em; }
-.sidebar-brand small { margin-top: 5px; color: var(--muted); font-size: 11px; font-weight: 650; }
+.sidebar-brand small { margin-top: 5px; color: #c6c4cb; font-size: 11px; font-weight: 650; }
 .nav-caption {
   margin: 12px 12px 12px;
   color: var(--muted);
@@ -147,28 +157,32 @@ button:focus-visible, a:focus-visible {
 }
 .motivation-icon { width: 37px; height: 37px; }
 .motivation strong { display: block; font-size: 13px; }
-/* Encabezado y menú de cuenta. */
+/* El encabezado permanece visible sin salir del flujo de la página. */
 .workspace { min-width: 0; display: flex; flex-direction: column; }
 .dashboard-header {
-  min-height: 74px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  min-height: var(--header-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 15px;
   padding: 10px clamp(20px, 3vw, 44px);
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
+  background: var(--header-bg);
+  color: #fff;
+  border-bottom: 2px solid var(--red);
 }
 .header-start, .header-actions, .breadcrumb, .account-toggle { display: flex; align-items: center; }
 .header-start, .header-actions { gap: 14px; }
 .header-start, .breadcrumb { min-width: 0; }
 .header-actions, .menu-toggle { flex: 0 0 auto; }
-.breadcrumb { gap: 10px; font-size: 13px; color: var(--muted); }
+.breadcrumb { gap: 10px; font-size: 13px; color: #c6c4cb; }
 .breadcrumb > a { text-decoration: none; }
 .breadcrumb > a:hover { text-decoration: underline; }
 .breadcrumb strong {
   overflow: hidden;
-  color: var(--ink);
+  color: #fff;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -191,7 +205,7 @@ button:focus-visible, a:focus-visible {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--ink);
+  color: inherit;
   text-align: left;
 }
 .avatar { background: #fbe1e4; color: var(--red-dark); }
@@ -206,7 +220,7 @@ button:focus-visible, a:focus-visible {
 .avatar-art[data-avatar="cat"] { background-position: 100% 100%; }
 .account-text { min-width: 0; max-width: min(25vw, 220px); }
 .account-text strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
-.chevron { width: 16px; height: 16px; color: var(--muted); }
+.chevron { width: 16px; height: 16px; color: #c6c4cb; }
 .account-menu {
   position: absolute;
   z-index: 5;
@@ -299,9 +313,7 @@ button:focus-visible, a:focus-visible {
 }
 .hero h2 { margin: 0 0 8px; font-size: clamp(25px, 2.7vw, 40px); line-height: 1.1; letter-spacing: -.055em; }
 .hero-copy > p { margin: 0; color: #62555a; font-size: 14px; line-height: 1.5; }
-.stars { color: var(--gold); font-size: 19px; letter-spacing: 1px; }
 .hero .primary-button { margin-top: 18px; }
-.stars.small { font-size: 12px; white-space: nowrap; letter-spacing: 0; }
 .primary-button {
   display: inline-flex;
   align-items: center;
@@ -434,6 +446,20 @@ button:focus-visible, a:focus-visible {
 .goal-content p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
 .goal-progress { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 11px; white-space: nowrap; }
 .goal-progress .track span { background: var(--gold); }
+.goal-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--red-dark);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.goal-link:hover { text-decoration: underline; }
+.goal-link .icon { width: 17px; height: 17px; }
 
 /* Barras laterales de notificaciones y chatbot. */
 .side-panel {
@@ -518,6 +544,7 @@ body.panel-open { overflow: hidden; }
   .insights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
+  :root { --header-height: 64px; }
   .dashboard-shell, .workspace { min-height: 100vh; min-height: 100dvh; }
   .dashboard-shell { display: block; }
   .sidebar {
@@ -542,17 +569,18 @@ body.panel-open { overflow: hidden; }
     background: rgba(25, 20, 22, .45);
   }
   .menu-toggle { display: grid; background: #fcebed; color: var(--red-dark); }
+  .sidebar-brand { padding-right: 54px; }
   .sidebar-close {
     display: grid;
     position: absolute;
     right: 12px;
-    top: 12px;
+    top: 14px;
     width: 34px;
     height: 34px;
-    background: var(--soft, #f5f3f2);
-    color: var(--ink);
+    background: #303033;
+    color: #fff;
   }
-  .dashboard-header { min-height: 64px; padding: 8px 16px; }
+  .dashboard-header { padding: 8px 16px; }
   .header-start, .header-actions { gap: 8px; }
   .dashboard-main { padding: 22px 16px 36px; }
 }

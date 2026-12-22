@@ -6,20 +6,20 @@
   align-items: center;
   gap: 26px;
   padding: clamp(22px, 5vw, 52px);
-  border: 1px solid #352328;
+  border: 1px solid #efc1b1;
   border-radius: var(--radius);
-  color: #fff;
-  background-color: #181519;
+  color: #372320;
+  background-color: #fff1e7;
   background-image:
-    radial-gradient(ellipse at 88% 50%, #8b243a 0, #521e2a 22%, transparent 57%),
-    repeating-linear-gradient(0deg, transparent 0 23px, #ffffff0d 23px 24px),
-    repeating-linear-gradient(90deg, transparent 0 23px, #ffffff0d 23px 24px);
+    radial-gradient(ellipse at 88% 50%, #f0b4a5 0, #ffd8c5 26%, transparent 65%),
+    repeating-linear-gradient(0deg, transparent 0 23px, #9a472111 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, #9a472111 23px 24px);
   box-shadow: var(--shadow);
 }
 .achievements-hero h1 { margin: 0 0 10px; font-size: clamp(34px, 5vw, 56px); line-height: 1.05; }
-.achievements-hero p { max-width: 45ch; margin: 0 0 20px; color: #f4e2e5; line-height: 1.6; }
+.achievements-hero p { max-width: 45ch; margin: 0 0 20px; color: #603e39; line-height: 1.6; }
 .achievements-hero .primary-button { background: #fff; color: #781526; }
-.achievements-hero .primary-button:hover { background: #ffe1e5; }
+.achievements-hero .primary-button:hover { background: #fff8f4; }
 .achievements-score { display: grid; justify-items: center; gap: 4px; min-width: 145px; text-align: center; }
 .score-medal {
   display: grid;
@@ -31,11 +31,11 @@
   border-radius: 50%;
   background: linear-gradient(150deg, #fff1bc, #eeb351);
   color: #692b0a;
-  box-shadow: 0 0 0 8px #ffc57626, 0 0 0 17px #ffc57612;
+  box-shadow: 0 0 0 8px #aa5e2226, 0 0 0 17px #aa5e2212;
 }
 .score-medal .icon { width: 47px; height: 47px; }
 .achievements-score strong { font-size: 28px; font-weight: 800; }
-.achievements-score > span { color: #f4e2e5; font-size: 13px; }
+.achievements-score > span { color: #603e39; font-size: 13px; }
 
 /* Las insignias se distinguen por su icono, color y estado escrito. */
 .achievements-section { margin-top: clamp(24px, 4vw, 38px); }
@@ -104,7 +104,7 @@
     justify-items: start;
     gap: 3px 16px;
     padding-top: 16px;
-    border-top: 1px solid #ffffff38;
+    border-top: 1px solid #9a472138;
   }
   .score-medal { grid-row: span 2; width: 52px; height: 52px; margin: 0; box-shadow: none; }
   .score-medal .icon { width: 27px; height: 27px; }

@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#171719">
   <title>Mi espacio de aprendizaje | Soin</title>
   <link rel="icon" href="./assets/icons/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="./css/dashboard.css?v=7">
+  <link rel="stylesheet" href="./css/dashboard.css?v=10">
   <script src="./js/dashboard-data.js?v=ad0e913d7a1c" defer></script>
   <script src="./js/lesson-storage.js?v=2" defer></script>
   <script src="./js/progress-data.js?v=6" defer></script>
-  <script src="./js/profile-data.js" defer></script>
-  <script src="./js/student-layout.js?v=3" defer></script>
+  <script src="./js/profile-data.js?v=2" defer></script>
+  <script src="./js/student-layout.js?v=4" defer></script>
   <script src="./js/dashboard.js?v=7" defer></script>
 </head>
 <body data-student-section="home">
@@ -37,7 +37,14 @@
               <p>Explora cómo diagnosticar equipos, mantener sistemas y solucionar problemas de red.</p>
               <a class="primary-button" href="#modules-title" data-destination="continue">Seguir aprendiendo <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
-            <div class="hero-art"><img src="./assets/images/mascota.webp" alt="Mascota de Soin"></div>
+            <div class="hero-art">
+              <div class="hero-mascot" id="hero-mascot">
+                <img class="mascot-body" src="./assets/images/mascota.webp" width="640" height="446" alt="Mascota de Soin">
+                <img class="mascot-hand mascot-wave-hand" src="./assets/images/mascota.webp" width="640" height="446" alt="">
+                <img class="mascot-hand mascot-plate-hand" src="./assets/images/mascota.webp" width="640" height="446" alt="">
+              </div>
+              <label class="mascot-motion"><input type="checkbox" aria-controls="hero-mascot"> Pausar animación</label>
+            </div>
           </section>
 
           <!-- Resumen del progreso y próxima meta. -->

@@ -68,7 +68,7 @@ Fuentes complementarias de Electricidad y Electrónica.
 - pages/: secciones del panel, módulos y reproductor de lecciones.
 - pages/modulos/: rutas de aprendizaje de los ocho módulos.
 - assets/images/mascota.webp: ilustración de la mascota.
-- assets/images/avatares.jpg: los cuatro avatares en una sola imagen optimizada.
+- assets/images/avatares.jpg: ilustraciones de monitor, procesador, memoria RAM y SSD para los avatares.
 - assets/images/logo.jpg: imagen original de la mascota usada como emblema de Soin.
 - assets/icons/favicon.ico: icono de la pestaña del navegador.
 - CONTRIBUTING.md: flujo de trabajo y formato de commits.

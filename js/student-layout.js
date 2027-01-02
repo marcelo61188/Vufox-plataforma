@@ -72,7 +72,7 @@
           <button class="icon-button notification-button" type="button" data-destination="notifications" data-panel="notifications-panel" aria-label="Notificaciones" aria-haspopup="dialog" aria-controls="notifications-panel"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></button>
           <div class="account">
             <button class="account-toggle" type="button" aria-expanded="false" aria-controls="account-menu">
-              <span class="avatar avatar-art" id="account-avatar" data-avatar="fox" aria-hidden="true"></span>
+              <span class="avatar avatar-art" id="account-avatar" data-avatar="monitor" aria-hidden="true"></span>
               <span class="account-text"><strong id="account-name">Estudiante</strong></span>
               <svg class="icon chevron"><use href="#i-chevron"/></svg>
             </button>

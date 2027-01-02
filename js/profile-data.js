@@ -3,10 +3,10 @@
   const storageKey = 'vufox.profile.v1';
   const maxNameLength = 32;
   const avatars = Object.freeze({
-    fox: 'Zorro',
-    robot: 'Robot',
     monitor: 'Monitor',
-    cat: 'Gato'
+    cpu: 'Procesador',
+    ram: 'Memoria RAM',
+    ssd: 'SSD'
   });
 
   function normalize(profile) {
@@ -14,7 +14,7 @@
     const module = window.VUFOX_MODULES.find((item) => item.id === profile?.favoriteModuleId);
     return {
       displayName: name.length <= maxNameLength ? name : '',
-      avatarId: Object.hasOwn(avatars, profile?.avatarId) ? profile.avatarId : 'fox',
+      avatarId: Object.hasOwn(avatars, profile?.avatarId) ? profile.avatarId : 'monitor',
       favoriteModuleId: module?.id ?? ''
     };
   }
